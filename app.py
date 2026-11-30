@@ -574,13 +574,13 @@ def ai_explanation_and_action(
     actions.append("Add a brief note in **Reviewer notes** describing what you observed before saving.")
 
     # ── Render ─────────────────────────────────────────────────────────────
-    with st.expander("🤖 AI Explanation — Why was this image flagged?", expanded=True):
-        st.markdown("**What the AI detected:**")
+    with st.expander("🤖 Explanation — Why was this image flagged?", expanded=True):
+        st.markdown("**What was detected:**")
         for r in reasons:
             st.markdown(f"- {r}")
 
         st.markdown("---")
-        st.markdown("**🎯 AI Recommended Action — What you should do:**")
+        st.markdown("**🎯 Recommended Action — What you should do:**")
         for i, action in enumerate(actions, 1):
             st.markdown(f"{i}. {action}")
 
