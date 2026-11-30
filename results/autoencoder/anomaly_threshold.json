@@ -1,0 +1,8 @@
+{
+  "validation_images_evaluated": 630,
+  "mean_mse": 0.0062986636596352105,
+  "median_mse": 0.005385626340284944,
+  "percentile_95_mse": 0.01457054503262043,
+  "percentile_99_mse": 0.018229662477970136,
+  "threshold_type": "provisional_95th_percentile"
+}

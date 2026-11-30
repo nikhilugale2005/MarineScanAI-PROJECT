@@ -1,0 +1,51 @@
+{
+  "split": "val",
+  "images_evaluated": 630,
+  "device": "cuda",
+  "checkpoint": "models\\sonar_autoencoder.pth",
+  "threshold": 0.01457054503262043,
+  "threshold_type": "provisional_95th_percentile",
+  "mean_mse": 0.006298663679947259,
+  "median_mse": 0.005385626340284944,
+  "std_mse": 0.004364572268868009,
+  "min_mse": 8.783228622633033e-06,
+  "p95_mse": 0.01457054503262043,
+  "p99_mse": 0.018229662477970136,
+  "max_mse": 0.02542632445693016,
+  "images_above_threshold": 32,
+  "images_at_or_below_threshold": 598,
+  "ground_truth_anomaly_labels_available": false,
+  "samples": [
+    {
+      "category": "low_error",
+      "image": "bg_1693569250.750_x1500.jpg",
+      "mse": 8.783228622633033e-06
+    },
+    {
+      "category": "low_error",
+      "image": "bg_1693569332.770_x3000.jpg",
+      "mse": 8.783228622633033e-06
+    },
+    {
+      "category": "low_error",
+      "image": "bg_1693569221.750_x1000.jpg",
+      "mse": 9.758949090610258e-06
+    },
+    {
+      "category": "high_error",
+      "image": "synth_ghost_net_00017.png",
+      "mse": 0.02542632445693016
+    },
+    {
+      "category": "high_error",
+      "image": "wreckR_ship-028_png.rf.cf785926dbec52131cd1e95de48f0fee.jpg",
+      "mse": 0.021552205085754395
+    },
+    {
+      "category": "high_error",
+      "image": "wreckR_plane-039_png.rf.8545fb972e5d318d5b8b4b117de06c81.jpg",
+      "mse": 0.019828587770462036
+    }
+  ],
+  "interpretation": "Reconstruction error is a review signal, not a debris probability or confirmed anomaly classification."
+}

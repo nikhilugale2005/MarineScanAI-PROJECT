@@ -1,0 +1,320 @@
+{
+  "checkpoint": "runs\\detect\\runs\\detect\\shipwreck_experiment\\weights\\best.pt",
+  "sample_images": 23,
+  "confidence": 0.25,
+  "ground_truth_match_iou": 0.5,
+  "settings": {
+    "0.7": {
+      "detections": 35,
+      "ground_truth_matches": 18,
+      "duplicate_ground_truth_hits": 1
+    },
+    "0.5": {
+      "detections": 32,
+      "ground_truth_matches": 18,
+      "duplicate_ground_truth_hits": 0
+    }
+  },
+  "per_image": [
+    {
+      "image": "wreckR_ship-081_png.rf.6cf386b75ddb8ead86c0453021279296.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-111_png.rf.39f2a7cc4adf943e5a066a88e42ca465.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-124_png.rf.2dfc6c3ec0e94e9db56df6b927ecb6e8.jpg",
+      "0.7": {
+        "detections": 2,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-145_png.rf.9332f7af1eb1a649842d49b7f89fcd5a.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-158_png.rf.13087462254e797a215c9eb4441c3722.jpg",
+      "0.7": {
+        "detections": 2,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 2,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-166_png.rf.e2a085389789180b3ba72cbc372d6f25.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-168_png.rf.1b87443be4f605a82c6ea3348f2944ab.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-188_png.rf.a9b15adc21f41992b9c8ab593f6b54e7.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-197_png.rf.f8741be6c569cd6fa0dabc3ba86a8908.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-228_png.rf.9673e3fc1abd24777b7afa966453d26e.jpg",
+      "0.7": {
+        "detections": 5,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 5,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-237_png.rf.b659d06886c50e3e6dba3b0d719b6ecc.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-258_png.rf.2d942903d361363fe2d98243af3d03ed.jpg",
+      "0.7": {
+        "detections": 3,
+        "ground_truth_matches_iou_0_5": 2,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 3,
+        "ground_truth_matches_iou_0_5": 2,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-262_png.rf.7f408eca479e6e616f169e7a77e0d00d.jpg",
+      "0.7": {
+        "detections": 2,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 2,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-281_png.rf.7ab3e9aed85b051d7aef539809e015b5.jpg",
+      "0.7": {
+        "detections": 2,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 1
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-304_png.rf.aeb543a0f7ccb38ef14c19e8baa76982.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-308_png.rf.2c1be4caea505ff21bbf2b9d1a90f51c.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-348_png.rf.8f9890ba3996411ed91f6d02d85dfde2.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-363_png.rf.873bb727cb3de010694d16a2c23f3f06.jpg",
+      "0.7": {
+        "detections": 2,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-383_png.rf.693cb98a526597db8e6866bb8b153cfb.jpg",
+      "0.7": {
+        "detections": 2,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 2,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-387_png.rf.9025cb0da0c3c0966abf0b74f5c51fad.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-401_png.rf.dbd978379f5c91b5ad4f7f72bbc51709.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-410_png.rf.5dc8d3d148e5bcce1a56eeede74ef4c6.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 0,
+        "duplicate_ground_truth_hits": 0
+      }
+    },
+    {
+      "image": "wreckR_ship-456_png.rf.6eb9fa69b9f33d7bcd2523142c4fe3f1.jpg",
+      "0.7": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      },
+      "0.5": {
+        "detections": 1,
+        "ground_truth_matches_iou_0_5": 1,
+        "duplicate_ground_truth_hits": 0
+      }
+    }
+  ],
+  "scope_note": "Targeted shipwreck-only subset diagnostic; not a full-dataset NMS optimization."
+}

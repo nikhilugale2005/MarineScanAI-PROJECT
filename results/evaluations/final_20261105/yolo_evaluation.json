@@ -1,0 +1,155 @@
+{
+  "evaluation": "Ultralytics validation on the configured test split",
+  "checkpoint": "runs\\detect\\runs\\detect\\shipwreck_experiment\\weights\\best.pt",
+  "checkpoint_sha256": "3d02be382d82f6e29cbf456d2bca6a9bd1a06d06d26aec8425266fd8cca8e6d8",
+  "dataset_config": "drishti.yaml",
+  "split": "test",
+  "device": "cuda",
+  "configuration": {
+    "imgsz": 640,
+    "batch": 4,
+    "workers": 0,
+    "confidence_for_metric_curve": 0.001,
+    "nms_iou_for_metric_curve": 0.7,
+    "plots": true
+  },
+  "aggregate": {
+    "precision": 0.7122851197425327,
+    "recall": 0.6624864832392166,
+    "map50": 0.655956250868372,
+    "map50_95": 0.5243198813921472
+  },
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "crab_pot",
+      "instances": 0,
+      "precision": null,
+      "recall": null,
+      "map50": null,
+      "map50_95": null
+    },
+    {
+      "class_id": 1,
+      "class_name": "submarine_pipeline",
+      "instances": 174,
+      "precision": 0.98415312,
+      "recall": 0.98850575,
+      "map50": 0.99072832,
+      "map50_95": 0.80229552
+    },
+    {
+      "class_id": 2,
+      "class_name": "shipwreck",
+      "instances": 525,
+      "precision": 0.46362219,
+      "recall": 0.38095238,
+      "map50": 0.37986014,
+      "map50_95": 0.20618959
+    },
+    {
+      "class_id": 3,
+      "class_name": "ghost_net",
+      "instances": 120,
+      "precision": 0.99316129,
+      "recall": 1.0,
+      "map50": 0.995,
+      "map50_95": 0.97216794
+    },
+    {
+      "class_id": 4,
+      "class_name": "mine_cylinder",
+      "instances": 82,
+      "precision": 0.40820388,
+      "recall": 0.2804878,
+      "map50": 0.25823655,
+      "map50_95": 0.11662648
+    }
+  ],
+  "confusion_matrix_labels": [
+    "crab_pot",
+    "submarine_pipeline",
+    "shipwreck",
+    "ghost_net",
+    "mine_cylinder",
+    "background"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      174,
+      0,
+      0,
+      0,
+      161
+    ],
+    [
+      0,
+      0,
+      426,
+      0,
+      1,
+      23310
+    ],
+    [
+      0,
+      0,
+      0,
+      120,
+      0,
+      76
+    ],
+    [
+      0,
+      0,
+      4,
+      0,
+      77,
+      3973
+    ],
+    [
+      0,
+      0,
+      95,
+      0,
+      4,
+      0
+    ]
+  ],
+  "false_positive_false_negative_counts_from_confusion_matrix": [
+    {
+      "class_name": "crab_pot",
+      "false_positives": 0,
+      "false_negatives": 0
+    },
+    {
+      "class_name": "submarine_pipeline",
+      "false_positives": 161,
+      "false_negatives": 0
+    },
+    {
+      "class_name": "shipwreck",
+      "false_positives": 23310,
+      "false_negatives": 95
+    },
+    {
+      "class_name": "ghost_net",
+      "false_positives": 76,
+      "false_negatives": 0
+    },
+    {
+      "class_name": "mine_cylinder",
+      "false_positives": 3973,
+      "false_negatives": 4
+    }
+  ],
+  "confusion_matrix_orientation": "rows=predicted class, columns=true class; last row/column=background"
+}
