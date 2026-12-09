@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T14:12:18.595034Z",
+  "artifacts": {
+    "modality_classifier": {
+      "path": "models\\modality_classifier.pth",
+      "exists": true,
+      "sha256": "7CED6B46E43717B63137A1CB59231C7591D447864299283AFDA80852704DA1A7"
+    },
+    "sonar_yolo": {
+      "path": "models\\yolov8_best.pt",
+      "exists": true,
+      "sha256": "e09286d2ef11b3019ba940295c0b0df1cfcdc470456d896e86870b0dd70b0b4a"
+    },
+    "sonar_autoencoder": {
+      "path": "models\\sonar_autoencoder.pth",
+      "exists": true,
+      "sha256": "307e3ccc0c5ea3490d168c10be2b08ad9eed40f4221f518f398e24f239c32f47"
+    },
+    "sonar_autoencoder_v2_candidate": {
+      "path": "models\\sonar_autoencoder_v2_20261208.pth",
+      "exists": true,
+      "sha256": "bd9f9669208e7e3a5ee55225ad51cd3e81e9fb96db03aec2a824ca22ea2c1de2"
+    },
+    "shipwreck_unet": {
+      "path": "models\\shipwreck_unet_v2_20261208.pth",
+      "exists": true,
+      "sha256": "a53efac03b509e1dfad0f0ce695cedf28c943a9f17c2d30c00f810474f3d4c74"
+    },
+    "shipwreck_unet_v1_rollback": {
+      "path": "models\\shipwreck_unet.pth",
+      "exists": true,
+      "sha256": "cb400bc31c5da4ec5155dffb06868164459561d726481219cca8df512684d899"
+    },
+    "shipwreck_unet_v2": {
+      "path": "models\\shipwreck_unet_v2_20261208.pth",
+      "exists": true,
+      "sha256": "a53efac03b509e1dfad0f0ce695cedf28c943a9f17c2d30c00f810474f3d4c74"
+    },
+    "anomaly_threshold": {
+      "path": "results\\autoencoder\\anomaly_threshold.json",
+      "exists": true,
+      "sha256": "01b6fea56aa425d8b756e69df7ab2c744464dbdba9963fb6249aadef4037c15f"
+    },
+    "camera_yolo": {
+      "path": "models\\seaclear_camera_yolo.pt",
+      "exists": true,
+      "sha256": "4fd0d5cadbf28728205da3466aa76416a86d3aa82cb66ea2995d185484ab2a6c"
+    },
+    "camera_deeplabv3": {
+      "path": "models\\camera_deeplabv3.pth",
+      "exists": true,
+      "sha256": "4af24e3917a6c237bcf74243bd081db74a9b8c7aab854820a4a3dde14ab41d8e"
+    },
+    "camera_resnet18": {
+      "path": "models\\camera_resnet18.pth",
+      "exists": true,
+      "sha256": "223d98022f6ed458e73cbea6f206e2ca58efd119c4e2a738470006196939a0eb"
+    },
+    "camera_resnet18_v2_candidate": {
+      "path": "models\\camera_resnet18_v2_20261208.pth",
+      "exists": true,
+      "sha256": "ba79e8bc95989cc24265d78e47894830b1ff09e31b9994cf1479ec9c69bb4671"
+    },
+    "camera_efficientnet_b0": {
+      "path": "models\\camera_efficientnet_b0.pth",
+      "exists": true,
+      "sha256": "fa8e3c5d4dd118190f79818f04f47a7a5ca61c1c93cf261b1533ac7a2333cd8b"
+    },
+    "camera_efficientnet_b0_v2_candidate": {
+      "path": "models\\camera_efficientnet_b0_v2_20261208.pth",
+      "exists": true,
+      "sha256": "8de2195c374bd6bd861f4baa14b43507ecd15eec6482810bc94d4c58a313443e"
+    }
+  },
+  "saved_evaluations": {
+    "modality_classifier": "results/evaluations/modality_classifier_eval.json",
+    "sonar_yolo": "results/evaluations/final_20261105/yolo_evaluation.json",
+    "sonar_autoencoder": "results/evaluations/final_20261105/autoencoder_evaluation.json",
+    "sonar_autoencoder_v2_candidate": "results/evaluations/sonar_autoencoder_v2_20261208_test.json",
+    "shipwreck_unet": "results/evaluations/shipwreck_unet_v2_20261208_test.json",
+    "shipwreck_unet_v1_rollback": "results/evaluations/shipwreck_unet_test.json",
+    "shipwreck_unet_v2": "results/evaluations/shipwreck_unet_v2_20261208_test.json",
+    "camera_yolo": "results/evaluations/camera_yolo_eval.json",
+    "camera_deeplabv3": "results/evaluations/camera_deeplabv3_eval.json",
+    "camera_resnet18": "results/evaluations/camera_resnet18_eval.json",
+    "camera_resnet18_v2_candidate": "results/evaluations/camera_resnet18_v2_20261208.json",
+    "camera_efficientnet_b0": "results/evaluations/camera_efficientnet_b0_eval.json",
+    "camera_efficientnet_b0_v2_candidate": "results/evaluations/camera_efficientnet_b0_v2_20261208.json"
+  }
+}

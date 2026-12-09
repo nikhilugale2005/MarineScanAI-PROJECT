@@ -58,6 +58,7 @@ def stage_uploads(
     errors: list[str] = []
     duplicates: list[str] = []
     hashes: set[str] = set()
+    staged_paths: list[Path] = []
     candidate_count = 0
     expanded_bytes = 0
     uploaded_bytes = 0
@@ -98,6 +99,9 @@ def stage_uploads(
             if declared_size is not None and size != declared_size:
                 errors.append(f"Skipped incomplete archive entry: {display_name}")
                 return
+            if size == 0:
+                errors.append(f"Skipped empty file: {display_name}")
+                return
             expanded_bytes += size
             content_hash = digest.hexdigest()
             if content_hash in hashes:
@@ -106,6 +110,7 @@ def stage_uploads(
             hashes.add(content_hash)
             final_path = destination / f"{uuid.uuid4().hex}{suffix}"
             os.replace(temp_path, final_path)
+            staged_paths.append(final_path)
             items.append(
                 {
                     "filename": display_name,
@@ -117,41 +122,46 @@ def stage_uploads(
         finally:
             temp_path.unlink(missing_ok=True)
 
-    for upload_name, upload_data in uploads:
-        uploaded_bytes += len(upload_data)
-        if uploaded_bytes > max_upload_bytes:
-            raise ValueError(f"Uploaded files exceed the {max_upload_bytes // (1024 * 1024)} MiB upload limit.")
-        if Path(upload_name).suffix.lower() != ".zip":
-            stage_one(upload_name, io.BytesIO(upload_data), len(upload_data))
-            continue
+    try:
+        for upload_name, upload_data in uploads:
+            uploaded_bytes += len(upload_data)
+            if uploaded_bytes > max_upload_bytes:
+                raise ValueError(f"Uploaded files exceed the {max_upload_bytes // (1024 * 1024)} MiB upload limit.")
+            if Path(upload_name).suffix.lower() != ".zip":
+                stage_one(upload_name, io.BytesIO(upload_data), len(upload_data))
+                continue
 
-        try:
-            with zipfile.ZipFile(io.BytesIO(upload_data)) as archive:
-                for info in archive.infolist():
-                    if info.is_dir():
-                        continue
-                    if not _safe_archive_member(info.filename):
-                        errors.append(f"Skipped unsafe ZIP path: {info.filename}")
-                        continue
-                    suffix = Path(info.filename.replace("\\", "/")).suffix.lower()
-                    if suffix not in SUPPORTED_IMAGE_SUFFIXES:
-                        errors.append(f"Skipped unsupported ZIP entry: {info.filename}")
-                        continue
-                    if info.file_size > max_image_bytes:
-                        candidate_count += 1
-                        if candidate_count > max_images:
-                            raise ValueError(f"Batch contains more than the {max_images:,}-image limit.")
-                        errors.append(
-                            f"Skipped oversized image ({info.filename}): exceeds {max_image_bytes // (1024 * 1024)} MiB."
-                        )
-                        continue
-                    with archive.open(info, "r") as source:
-                        stage_one(f"{Path(upload_name).name} :: {info.filename}", source, info.file_size)
-        except (zipfile.BadZipFile, OSError, RuntimeError) as exc:
-            errors.append(f"Could not read ZIP upload '{upload_name}': {exc}")
+            try:
+                with zipfile.ZipFile(io.BytesIO(upload_data)) as archive:
+                    for info in archive.infolist():
+                        if info.is_dir():
+                            continue
+                        if not _safe_archive_member(info.filename):
+                            errors.append(f"Skipped unsafe ZIP path: {info.filename}")
+                            continue
+                        suffix = Path(info.filename.replace("\\", "/")).suffix.lower()
+                        if suffix not in SUPPORTED_IMAGE_SUFFIXES:
+                            errors.append(f"Skipped unsupported ZIP entry: {info.filename}")
+                            continue
+                        if info.file_size > max_image_bytes:
+                            candidate_count += 1
+                            if candidate_count > max_images:
+                                raise ValueError(f"Batch contains more than the {max_images:,}-image limit.")
+                            errors.append(
+                                f"Skipped oversized image ({info.filename}): exceeds {max_image_bytes // (1024 * 1024)} MiB."
+                            )
+                            continue
+                        with archive.open(info, "r") as source:
+                            stage_one(f"{Path(upload_name).name} :: {info.filename}", source, info.file_size)
+            except (zipfile.BadZipFile, OSError, RuntimeError) as exc:
+                errors.append(f"Could not read ZIP upload '{upload_name}': {exc}")
 
-    if not items:
-        raise ValueError("No readable supported images were found in the upload.")
+        if not items:
+            raise ValueError("No readable supported images were found in the upload.")
+    except Exception:
+        for path in staged_paths:
+            path.unlink(missing_ok=True)
+        raise
     return {
         "items": items,
         "errors": errors,
@@ -213,12 +223,21 @@ def review_category(
 
     if detection_count == 0:
         reasons.append("No objects were detected at the selected confidence threshold.")
-    low_count = sum(score < low_confidence_cutoff for score in confidence_scores)
-    if low_count:
-        reasons.append(f"{low_count} detection(s) have confidence below {low_confidence_cutoff:.2f}.")
+    low_confidence_scores = [
+        score for score in confidence_scores if score < low_confidence_cutoff
+    ]
+    if low_confidence_scores:
+        score_details = ", ".join(f"{score:.4f}" for score in low_confidence_scores)
+        reasons.append(
+            f"{len(low_confidence_scores)} detection(s) have confidence below "
+            f"{low_confidence_cutoff:.2f}: {score_details}."
+        )
     exceeds = threshold is not None and mse is not None and mse > threshold
-    if exceeds:
-        reasons.append("Reconstruction MSE exceeds the provisional review threshold.")
+    if exceeds and mse is not None and threshold is not None:
+        reasons.append(
+            f"Reconstruction MSE ({mse:.10f}) exceeds the provisional review "
+            f"threshold ({threshold:.10f})."
+        )
     if threshold is None:
         reasons.append("The provisional MSE threshold is unavailable, so this trigger was not evaluated.")
 

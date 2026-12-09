@@ -1,0 +1,191 @@
+{
+  "architecture": "resnet18",
+  "dataset": "SeaClear Marine Debris Dataset (location-disjoint crops)",
+  "classes": [
+    "debris",
+    "animal",
+    "plant",
+    "rov"
+  ],
+  "epochs": 10,
+  "pretrained": true,
+  "train_samples": 8000,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.706536541108042,
+      "val_accuracy": 0.4552,
+      "val_macro_f1": 0.22717089567226692
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4002152711637318,
+      "val_accuracy": 0.5128,
+      "val_macro_f1": 0.3612364807962037
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3802417514640838,
+      "val_accuracy": 0.3332,
+      "val_macro_f1": 0.2777925014379536
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.22684171635191888,
+      "val_accuracy": 0.5772,
+      "val_macro_f1": 0.2700098702056937
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2432116306591779,
+      "val_accuracy": 0.668,
+      "val_macro_f1": 0.3728813205411073
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.18155338075663893,
+      "val_accuracy": 0.6144,
+      "val_macro_f1": 0.35280203183566256
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.29647439281549304,
+      "val_accuracy": 0.5944,
+      "val_macro_f1": 0.337639061757521
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1572587848759722,
+      "val_accuracy": 0.5936,
+      "val_macro_f1": 0.30581559379926887
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.12754519608663395,
+      "val_accuracy": 0.5916,
+      "val_macro_f1": 0.3655063656815959
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.09873685290524736,
+      "val_accuracy": 0.6064,
+      "val_macro_f1": 0.33178131870029326
+    }
+  ],
+  "val_metrics_lokrum_jakljan": {
+    "samples": 2500,
+    "accuracy": 0.668,
+    "macro_f1": 0.3728813205411073,
+    "per_class": {
+      "debris": {
+        "support": 1508,
+        "precision": 0.7235023041474654,
+        "recall": 0.9370026525198939,
+        "f1": 0.8165270153134933
+      },
+      "animal": {
+        "support": 613,
+        "precision": 0.8049645390070922,
+        "recall": 0.3703099510603589,
+        "f1": 0.5072625698324024
+      },
+      "plant": {
+        "support": 13,
+        "precision": 0.02912621359223301,
+        "recall": 0.46153846153846156,
+        "f1": 0.05479452054794521
+      },
+      "rov": {
+        "support": 366,
+        "precision": 0.4067796610169492,
+        "recall": 0.06557377049180328,
+        "f1": 0.11294117647058824
+      }
+    },
+    "confusion_matrix": [
+      [
+        1413,
+        51,
+        10,
+        34
+      ],
+      [
+        340,
+        227,
+        45,
+        1
+      ],
+      [
+        7,
+        0,
+        6,
+        0
+      ],
+      [
+        193,
+        4,
+        145,
+        24
+      ]
+    ]
+  },
+  "test_metrics_marseille": {
+    "samples": 2500,
+    "accuracy": 0.7952,
+    "macro_f1": 0.6757710737056413,
+    "per_class": {
+      "debris": {
+        "support": 2388,
+        "precision": 1.0,
+        "recall": 0.7864321608040201,
+        "f1": 0.8804500703234881
+      },
+      "animal": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "plant": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "rov": {
+        "support": 112,
+        "precision": 0.30985915492957744,
+        "recall": 0.9821428571428571,
+        "f1": 0.47109207708779444
+      }
+    },
+    "confusion_matrix": [
+      [
+        1878,
+        257,
+        8,
+        245
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        110
+      ]
+    ]
+  },
+  "checkpoint": "models\\camera_resnet18_v2_20261208.pth",
+  "note": "Marseille test split contains debris and rov labels only; Lokrum+Jakljan val evaluates all 4 classes."
+}

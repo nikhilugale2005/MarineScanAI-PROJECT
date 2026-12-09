@@ -17,7 +17,7 @@ import shutil
 import sys
 from pathlib import Path
 
-# ── make sure project root is on sys.path ──────────────────────────────────
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -29,7 +29,7 @@ from src.config import (
     YOLO_CHECKPOINT_PATH,
 )
 
-# ── constants ──────────────────────────────────────────────────────────────
+
 MODEL_BASE = "yolov8n.pt"          # nano – same base used in original run
 EPOCHS = 30                        # matches original shipwreck_experiment
 IMGSZ = 640
@@ -41,7 +41,7 @@ DEVICE = "0"                       # GPU 0; set to "cpu" if no GPU available
 
 
 def main() -> None:
-    # ── sanity checks ───────────────────────────────────────────────────────
+
     if not DATASET_CONFIG_PATH.is_file():
         raise FileNotFoundError(f"Dataset config not found: {DATASET_CONFIG_PATH}")
     if not TRAIN_IMAGE_DIR.is_dir():
@@ -84,7 +84,7 @@ def main() -> None:
         save=True,
     )
 
-    # ── copy best.pt to the expected location ───────────────────────────────
+
     trained_best = PROJECT_DIR / RUN_NAME / "weights" / "best.pt"
     if not trained_best.is_file():
         raise FileNotFoundError(

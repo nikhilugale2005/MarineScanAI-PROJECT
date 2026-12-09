@@ -1,0 +1,52 @@
+{
+  "split": "val",
+  "images_evaluated": 630,
+  "device": "cuda",
+  "checkpoint": "models\\sonar_autoencoder.pth",
+  "checkpoint_sha256": "307e3ccc0c5ea3490d168c10be2b08ad9eed40f4221f518f398e24f239c32f47",
+  "threshold": 0.01457054503262043,
+  "threshold_type": "provisional_95th_percentile",
+  "mean_mse": 0.25615388210290035,
+  "median_mse": 0.2774588316679001,
+  "std_mse": 0.09032030596898764,
+  "min_mse": 0.0005147554911673069,
+  "p95_mse": 0.3649553313851356,
+  "p99_mse": 0.39484605073928836,
+  "max_mse": 0.4004538655281067,
+  "images_above_threshold": 620,
+  "images_at_or_below_threshold": 10,
+  "ground_truth_anomaly_labels_available": false,
+  "samples": [
+    {
+      "category": "low_error",
+      "image": "bg_1693569221.750_x1000.jpg",
+      "mse": 0.0005147554911673069
+    },
+    {
+      "category": "low_error",
+      "image": "bg_1693569323.770_x1000.jpg",
+      "mse": 0.0005175028927624226
+    },
+    {
+      "category": "low_error",
+      "image": "bg_1693569250.750_x1500.jpg",
+      "mse": 0.0005221471656113863
+    },
+    {
+      "category": "high_error",
+      "image": "pipe_1693569862.870_x1500.jpg",
+      "mse": 0.4004538655281067
+    },
+    {
+      "category": "high_error",
+      "image": "pipe_1693570039.959_x1500.jpg",
+      "mse": 0.40018635988235474
+    },
+    {
+      "category": "high_error",
+      "image": "pipe_1693569847.869_x1500.jpg",
+      "mse": 0.39872437715530396
+    }
+  ],
+  "interpretation": "Reconstruction error is a review signal, not a debris probability or confirmed anomaly classification."
+}

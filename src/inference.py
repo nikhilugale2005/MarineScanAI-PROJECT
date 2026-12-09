@@ -12,7 +12,7 @@ from PIL import Image, UnidentifiedImageError
 from torchvision import transforms
 from ultralytics import YOLO
 
-from src.config import AUTOENCODER_IMAGE_SIZE, SUPPORTED_IMAGE_SUFFIXES
+from src.config import AUTOENCODER_IMAGE_SIZE, MAX_IMAGE_PIXELS, SUPPORTED_IMAGE_SUFFIXES
 from src.models.autoencoder import SonarAutoencoder
 
 
@@ -45,9 +45,15 @@ def load_uploaded_image(upload: BinaryIO, filename: str | None = None) -> Image.
 
     try:
         with Image.open(io.BytesIO(data)) as image:
+            if image.width <= 0 or image.height <= 0:
+                raise ValueError("The uploaded image has invalid dimensions.")
+            if image.width * image.height > MAX_IMAGE_PIXELS:
+                raise ValueError(
+                    f"Image exceeds the {MAX_IMAGE_PIXELS:,}-pixel safety limit."
+                )
             image.load()
             return image.convert("RGB")
-    except (UnidentifiedImageError, OSError) as exc:
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as exc:
         raise ValueError("The uploaded file is not a readable image or is corrupted.") from exc
 
 
@@ -135,5 +141,5 @@ def reconstruct(
                 f"Autoencoder output shape {tuple(reconstruction.shape)} does not match input shape {tuple(tensor.shape)}."
             )
         mse = float(F.mse_loss(reconstruction, tensor).item())
-    error_map = (tensor - reconstruction).abs()
+        error_map = (tensor - reconstruction).abs()
     return reconstruction, mse, error_map

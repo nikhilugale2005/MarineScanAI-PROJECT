@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "drishti_embedded_timestamps": 1114,
+  "subpipe_segmentation_audit": {
+    "segmentation_dir": ".\\datasets\\SubPipeMini\\SubPipeMini\\DATA\\Segmentation",
+    "total_mask_files": 647,
+    "total_copied_source_images": 540,
+    "matched_to_cam0_images": 560,
+    "matched_to_sss_hf_images": 0,
+    "matched_to_sss_lf_images": 0,
+    "mask_dimensions": {
+      "2704x1520": 647
+    },
+    "distinct_mask_pixel_values": [
+      0,
+      38
+    ],
+    "verified_modality": "camera_cam0_gopro",
+    "suitable_for_sonar_unet": false,
+    "finding": "SubPipeMini/DATA/Segmentation contains 2704x1520 RGB GoPro (Cam0) frames and indexed _label.png masks (values 0 and 38), with zero matches to SSS_HF/SSS_LF. Must NOT be used for sonar U-Net training."
+  },
+  "sonar_streams": [
+    {
+      "dataset": "SubPipeMini",
+      "frequency": "900kHz_HF",
+      "image_count": 539,
+      "typo_bpm_count": 0,
+      "yolo_label_files": 435,
+      "coco_annotations": 435,
+      "coco_categories": [
+        {
+          "id": 1,
+          "name": "Pipeline",
+          "supercategory": "Pipeline"
+        }
+      ],
+      "coco_epsilon_clamped_boxes": 2,
+      "coco_hard_invalid_boxes": 0,
+      "drishti_timestamp_overlap_count": 0,
+      "drishti_timestamp_overlap_examples": [],
+      "sensor_csv_row_count": 16170
+    },
+    {
+      "dataset": "SubPipeMini",
+      "frequency": "455kHz_LF",
+      "image_count": 539,
+      "typo_bpm_count": 0,
+      "yolo_label_files": 455,
+      "coco_annotations": 455,
+      "coco_categories": [
+        {
+          "id": 1,
+          "name": "Pipeline",
+          "supercategory": "Pipeline"
+        }
+      ],
+      "coco_epsilon_clamped_boxes": 1,
+      "coco_hard_invalid_boxes": 0,
+      "drishti_timestamp_overlap_count": 0,
+      "drishti_timestamp_overlap_examples": [],
+      "sensor_csv_row_count": 16170
+    },
+    {
+      "dataset": "SubPipeMini2",
+      "frequency": "900kHz_HF",
+      "image_count": 1011,
+      "typo_bpm_count": 108,
+      "yolo_label_files": 670,
+      "coco_annotations": 593,
+      "coco_categories": [
+        {
+          "id": 1,
+          "name": "Pipeline",
+          "supercategory": "Pipeline"
+        }
+      ],
+      "coco_epsilon_clamped_boxes": 3,
+      "coco_hard_invalid_boxes": 0,
+      "drishti_timestamp_overlap_count": 847,
+      "drishti_timestamp_overlap_examples": [
+        "1693569220.750",
+        "1693569221.750",
+        "1693569222.750",
+        "1693569223.750",
+        "1693569228.750",
+        "1693569233.750",
+        "1693569234.750",
+        "1693569235.750",
+        "1693569236.750",
+        "1693569238.750"
+      ],
+      "sensor_csv_row_count": 16200
+    },
+    {
+      "dataset": "SubPipeMini2",
+      "frequency": "455kHz_LF",
+      "image_count": 1055,
+      "typo_bpm_count": 0,
+      "yolo_label_files": 696,
+      "coco_annotations": 726,
+      "coco_categories": [
+        {
+          "id": 1,
+          "name": "Pipeline",
+          "supercategory": "Pipeline"
+        }
+      ],
+      "coco_epsilon_clamped_boxes": 2,
+      "coco_hard_invalid_boxes": 0,
+      "drishti_timestamp_overlap_count": 878,
+      "drishti_timestamp_overlap_examples": [
+        "1693569219.799",
+        "1693569220.750",
+        "1693569221.750",
+        "1693569222.750",
+        "1693569223.750",
+        "1693569228.750",
+        "1693569233.750",
+        "1693569234.750",
+        "1693569235.750",
+        "1693569236.750"
+      ],
+      "sensor_csv_row_count": 16200
+    }
+  ],
+  "leakage_guidance": "DRISHTI pipeline/background tiles share exact unix-second timestamps (1693569xxx) with SubPipeMini2. Keep SubPipeMini (1693573xxx) and SubPipeMini2 separated when evaluating DRISHTI-trained sonar models so overlapping scenes do not leak into test."
+}

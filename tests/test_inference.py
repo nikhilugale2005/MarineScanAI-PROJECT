@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import torch
 from PIL import Image
@@ -20,12 +21,13 @@ from src.inference import (
     preprocess_image,
     reconstruct,
 )
+from src.config import AUTOENCODER_CHECKPOINT_PATH, ANOMALY_THRESHOLD_PATH
 
 
 ROOT = Path(__file__).resolve().parents[1]
 YOLO_CHECKPOINT = ROOT / "models" / "yolov8_best.pt"
-AUTOENCODER_CHECKPOINT = ROOT / "models" / "sonar_autoencoder.pth"
-THRESHOLD_PATH = ROOT / "results" / "autoencoder" / "anomaly_threshold.json"
+AUTOENCODER_CHECKPOINT = AUTOENCODER_CHECKPOINT_PATH
+THRESHOLD_PATH = ANOMALY_THRESHOLD_PATH
 
 
 class InferenceTests(unittest.TestCase):
@@ -46,7 +48,7 @@ class InferenceTests(unittest.TestCase):
             load_yolo_model(missing)
 
     def test_threshold_loads_from_calibration_json(self) -> None:
-        self.assertEqual(load_threshold(THRESHOLD_PATH), 0.01457054503262043)
+        self.assertAlmostEqual(load_threshold(THRESHOLD_PATH), 0.020408369880169624)
 
     def test_threshold_comparison(self) -> None:
         self.assertTrue(exceeds_threshold(0.02, 0.014))
@@ -103,6 +105,13 @@ class InferenceTests(unittest.TestCase):
             load_uploaded_image(io.BytesIO(b"not image data"), "corrupt.png")
         with self.assertRaisesRegex(ValueError, "Unsupported image format"):
             load_uploaded_image(io.BytesIO(b"anything"), "image.gif")
+
+        # Pixel-limit guard triggers before full decode
+        small_buf = io.BytesIO()
+        Image.new("RGB", (32, 32)).save(small_buf, format="PNG")
+        with mock.patch("src.inference.MAX_IMAGE_PIXELS", 100):
+            with self.assertRaisesRegex(ValueError, "pixel safety limit"):
+                load_uploaded_image(io.BytesIO(small_buf.getvalue()), "too_big.png")
 
 
 if __name__ == "__main__":

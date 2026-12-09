@@ -54,12 +54,40 @@ CREATE TABLE IF NOT EXISTS scans (
     original_path   TEXT,
     reconstruction_path TEXT,
     error_map_path  TEXT,
-    model_hashes    TEXT NOT NULL DEFAULT '{}'
+    model_hashes    TEXT NOT NULL DEFAULT '{}',
+    modality        TEXT NOT NULL DEFAULT 'Sonar',
+    predicted_modality TEXT NOT NULL DEFAULT 'Unknown / Uncertain',
+    modality_confidence REAL,
+    modality_override INTEGER NOT NULL DEFAULT 0,
+    selected_models TEXT NOT NULL DEFAULT '[]',
+    classification_error TEXT,
+    model_status    TEXT NOT NULL DEFAULT '{}',
+    camera_outputs  TEXT NOT NULL DEFAULT '{}',
+    camera_annotated_path TEXT,
+    camera_segmentation_path TEXT,
+    unet_overlay_path TEXT,
+    unet_mask_path TEXT,
+    unet_foreground_coverage REAL
 );
 
 CREATE INDEX IF NOT EXISTS idx_scans_project  ON scans(project_id);
 CREATE INDEX IF NOT EXISTS idx_scans_status   ON scans(review_status);
 CREATE INDEX IF NOT EXISTS idx_scans_category ON scans(review_category);
+
+CREATE TABLE IF NOT EXISTS review_events (
+    id                      TEXT PRIMARY KEY,
+    scan_id                 TEXT NOT NULL,
+    scan_sha256             TEXT NOT NULL,
+    reviewer_identity       TEXT NOT NULL,
+    previous_status         TEXT NOT NULL,
+    new_status              TEXT NOT NULL,
+    previous_notes          TEXT NOT NULL DEFAULT '',
+    new_notes               TEXT NOT NULL DEFAULT '',
+    changed_at              TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_review_events_scan
+    ON review_events(scan_id, changed_at);
 """
 
 
@@ -82,6 +110,9 @@ def _deserialize_scan(row: sqlite3.Row) -> dict:
     d = dict(row)
     d["detections"] = json.loads(d["detections"] or "[]")
     d["model_hashes"] = json.loads(d["model_hashes"] or "{}")
+    d["model_status"] = json.loads(d.get("model_status") or "{}")
+    d["camera_outputs"] = json.loads(d.get("camera_outputs") or "{}")
+    d["selected_models"] = json.loads(d.get("selected_models") or "[]")
     return d
 
 
@@ -156,6 +187,19 @@ def init_db(db_path: Path | None = None) -> None:
             ("original_path", "TEXT"),
             ("reconstruction_path", "TEXT"),
             ("error_map_path", "TEXT"),
+            ("modality", "TEXT NOT NULL DEFAULT 'Sonar'"),
+            ("predicted_modality", "TEXT NOT NULL DEFAULT 'Unknown / Uncertain'"),
+            ("modality_confidence", "REAL"),
+            ("modality_override", "INTEGER NOT NULL DEFAULT 0"),
+            ("selected_models", "TEXT NOT NULL DEFAULT '[]'"),
+            ("classification_error", "TEXT"),
+            ("model_status", "TEXT NOT NULL DEFAULT '{}'"),
+            ("camera_outputs", "TEXT NOT NULL DEFAULT '{}'"),
+            ("camera_annotated_path", "TEXT"),
+            ("camera_segmentation_path", "TEXT"),
+            ("unet_overlay_path", "TEXT"),
+            ("unet_mask_path", "TEXT"),
+            ("unet_foreground_coverage", "REAL"),
         ):
             if column_name not in existing_columns:
                 cur.execute(f"ALTER TABLE scans ADD COLUMN {column_name} {column_type}")
@@ -316,6 +360,19 @@ def upsert_scan(
     error_map_path: str | None = None,
     scan_id: str | None = None,
     *,
+    modality: str = "Sonar",
+    predicted_modality: str = "Unknown / Uncertain",
+    modality_confidence: float | None = None,
+    modality_override: bool = False,
+    selected_models: list[str] | None = None,
+    classification_error: str | None = None,
+    camera_outputs: dict | None = None,
+    camera_annotated_path: str | None = None,
+    camera_segmentation_path: str | None = None,
+    model_status: dict | None = None,
+    unet_overlay_path: str | None = None,
+    unet_mask_path: str | None = None,
+    unet_foreground_coverage: float | None = None,
     db_path: Path | None = None,
 ) -> dict:
     """Insert a new scan or update an existing one (matched by sha256 + project_id).
@@ -362,6 +419,9 @@ def upsert_scan(
     """
     detections_json = json.dumps(detections)
     model_hashes_json = json.dumps(model_hashes)
+    camera_outputs_json = json.dumps(camera_outputs or {})
+    model_status_json = json.dumps(model_status or {})
+    selected_models_json = json.dumps(selected_models or [])
     now = _now_utc()
 
     with db_cursor(db_path) as cur:
@@ -391,7 +451,20 @@ def upsert_scan(
                     heatmap_path    = ?,
                     original_path   = ?,
                     reconstruction_path = ?,
-                    error_map_path  = ?
+                    error_map_path  = ?,
+                    modality        = ?,
+                    predicted_modality = ?,
+                    modality_confidence = ?,
+                    modality_override = ?,
+                    selected_models = ?,
+                    classification_error = ?,
+                    camera_outputs  = ?,
+                    camera_annotated_path = ?,
+                    camera_segmentation_path = ?,
+                    model_status = ?,
+                    unet_overlay_path = ?,
+                    unet_mask_path = ?,
+                    unet_foreground_coverage = ?
                 WHERE id = ?
                 """,
                 (
@@ -410,6 +483,19 @@ def upsert_scan(
                     original_path,
                     reconstruction_path,
                     error_map_path,
+                    modality,
+                    predicted_modality,
+                    modality_confidence,
+                    int(modality_override),
+                    selected_models_json,
+                    classification_error,
+                    camera_outputs_json,
+                    camera_annotated_path,
+                    camera_segmentation_path,
+                    model_status_json,
+                    unet_overlay_path,
+                    unet_mask_path,
+                    unet_foreground_coverage,
                     existing_id,
                 ),
             )
@@ -422,8 +508,13 @@ def upsert_scan(
                     id, project_id, filename, sha256, size_bytes, scanned_at,
                     yolo_conf, mse_threshold, detection_count, detections, mse,
                     review_category, model_hashes, annotated_path, heatmap_path,
-                    original_path, reconstruction_path, error_map_path
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    original_path, reconstruction_path, error_map_path,
+                    modality, predicted_modality, modality_confidence,
+                    modality_override, selected_models, classification_error,
+                    camera_outputs, camera_annotated_path,
+                    camera_segmentation_path, model_status, unet_overlay_path,
+                    unet_mask_path, unet_foreground_coverage
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     result_id,
@@ -444,6 +535,19 @@ def upsert_scan(
                     original_path,
                     reconstruction_path,
                     error_map_path,
+                    modality,
+                    predicted_modality,
+                    modality_confidence,
+                    int(modality_override),
+                    selected_models_json,
+                    classification_error,
+                    camera_outputs_json,
+                    camera_annotated_path,
+                    camera_segmentation_path,
+                    model_status_json,
+                    unet_overlay_path,
+                    unet_mask_path,
+                    unet_foreground_coverage,
                 ),
             )
 
@@ -466,14 +570,92 @@ def get_scan(scan_id: str, *, db_path: Path | None = None) -> dict | None:
     return _deserialize_scan(row) if row else None
 
 
+def delete_scan(scan_id: str, *, db_path: Path | None = None) -> bool:
+    """Delete a scan record without removing its saved artifact files."""
+    with db_cursor(db_path) as cur:
+        cur.execute("DELETE FROM scans WHERE id = ?", (scan_id,))
+        return cur.rowcount > 0
+
+
+def scan_artifact_paths(scan: dict) -> list[Path]:
+    """Return unique existing artifact paths referenced by a scan."""
+    paths: list[Path] = []
+    for key in (
+        "original_path",
+        "annotated_path",
+        "reconstruction_path",
+        "heatmap_path",
+        "error_map_path",
+        "camera_annotated_path",
+        "camera_segmentation_path",
+        "unet_overlay_path",
+        "unet_mask_path",
+    ):
+        value = scan.get(key)
+        if not value:
+            continue
+        path = Path(value)
+        if path not in paths:
+            paths.append(path)
+    return paths
+
+
+def delete_scan_and_unreferenced_artifacts(
+    scan_id: str,
+    *,
+    artifact_root: Path,
+    db_path: Path | None = None,
+) -> bool:
+    """Delete a scan and only artifact files not referenced by another scan.
+
+    The artifact_root is the required safety boundary. Files outside that
+    directory are never deleted.
+    """
+    with db_cursor(db_path) as cur:
+        cur.execute("SELECT * FROM scans WHERE id = ?", (scan_id,))
+        row = cur.fetchone()
+        if row is None:
+            return False
+        scan = _deserialize_scan(row)
+        cur.execute("DELETE FROM scans WHERE id = ?", (scan_id,))
+        if cur.rowcount == 0:
+            return False
+
+        cur.execute(
+            "SELECT original_path, annotated_path, reconstruction_path, "
+            "heatmap_path, error_map_path, camera_annotated_path, "
+            "camera_segmentation_path, unet_overlay_path, unet_mask_path FROM scans"
+        )
+        referenced = {
+            str(value)
+            for remaining_row in cur.fetchall()
+            for value in remaining_row
+            if value
+        }
+
+    root = artifact_root.resolve()
+    for path in scan_artifact_paths(scan):
+        resolved = path.resolve()
+        try:
+            resolved.relative_to(root)
+        except ValueError:
+            continue
+        if str(path) in referenced or str(resolved) in referenced:
+            continue
+        if resolved.is_file():
+            resolved.unlink(missing_ok=True)
+    return True
+
+
 def list_scans(
     project_id: str,
     *,
     review_status: str | None = None,
     review_category: str | None = None,
+    limit: int | None = None,
     db_path: Path | None = None,
 ) -> list[dict]:
-    """Return scans for a project, optionally filtered by review fields.
+    """Return scans for a project, optionally filtered and limited.
 
     Parameters
     ----------
@@ -483,9 +665,16 @@ def list_scans(
         Filter to scans with this ``review_status`` value (exact match).
     review_category:
         Filter to scans with this ``review_category`` value (exact match).
+    limit:
+        Maximum number of newest scans to return, or ``None`` for all scans.
     db_path:
         Path to the SQLite file.  Defaults to :data:`DB_PATH`.
     """
+    if limit is not None and limit < 0:
+        raise ValueError("Scan limit must be zero or greater.")
+    if limit == 0:
+        return []
+
     query = "SELECT * FROM scans WHERE project_id = ?"
     params: list[Any] = [project_id]
 
@@ -497,6 +686,9 @@ def list_scans(
         params.append(review_category)
 
     query += " ORDER BY scanned_at DESC"
+    if limit is not None:
+        query += " LIMIT ?"
+        params.append(limit)
 
     with db_cursor(db_path) as cur:
         cur.execute(query, params)
@@ -508,9 +700,10 @@ def update_review(
     *,
     review_status: str,
     reviewer_notes: str,
+    reviewer_identity: str = "local-user",
     db_path: Path | None = None,
 ) -> dict:
-    """Set the review status and notes for a scan and return the updated dict.
+    """Set a review decision, append a change event, and return the scan.
 
     Parameters
     ----------
@@ -520,6 +713,8 @@ def update_review(
         New review status string (e.g. ``"Reviewed"``, ``"Flagged"``).
     reviewer_notes:
         Free-text notes from the reviewer.
+    reviewer_identity:
+        Authenticated reviewer email, or ``local-user`` in workstation mode.
     db_path:
         Path to the SQLite file.  Defaults to :data:`DB_PATH`.
 
@@ -535,12 +730,50 @@ def update_review(
     """
     with db_cursor(db_path) as cur:
         cur.execute(
+            "SELECT sha256, review_status, reviewer_notes FROM scans WHERE id = ?",
+            (scan_id,),
+        )
+        previous = cur.fetchone()
+        if previous is None:
+            raise ValueError(f"Scan {scan_id!r} not found.")
+        cur.execute(
             "UPDATE scans SET review_status = ?, reviewer_notes = ? WHERE id = ?",
             (review_status, reviewer_notes, scan_id),
         )
-        if cur.rowcount == 0:
-            raise ValueError(f"Scan {scan_id!r} not found.")
+        if (
+            previous["review_status"] != review_status
+            or previous["reviewer_notes"] != reviewer_notes
+        ):
+            cur.execute(
+                """
+                INSERT INTO review_events (
+                    id, scan_id, scan_sha256, reviewer_identity,
+                    previous_status, new_status, previous_notes, new_notes, changed_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()),
+                    scan_id,
+                    previous["sha256"],
+                    reviewer_identity.strip() or "local-user",
+                    previous["review_status"],
+                    review_status,
+                    previous["reviewer_notes"] or "",
+                    reviewer_notes,
+                    _now_utc(),
+                ),
+            )
     return get_scan(scan_id, db_path=db_path)  # type: ignore[return-value]
+
+
+def list_review_events(scan_id: str, *, db_path: Path | None = None) -> list[dict]:
+    """Return recorded reviewer changes in chronological order."""
+    with db_cursor(db_path) as cur:
+        cur.execute(
+            "SELECT * FROM review_events WHERE scan_id = ? ORDER BY changed_at, id",
+            (scan_id,),
+        )
+        return [_row_to_dict(row) for row in cur.fetchall()]
 
 
 def get_project_stats(project_id: str, *, db_path: Path | None = None) -> dict:

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import os
 import re
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -71,6 +72,16 @@ def download_verified_file(url: str, destination: Path, expected_sha256: str) ->
             os.link(temporary_path, destination)
         except FileExistsError as exc:
             raise FileExistsError(f"Refusing to overwrite existing artifact: {destination}") from exc
+        except PermissionError:
+            # Filesystems or environments that restrict hard links still preserve atomic no-overwrite creation via 'xb'.
+            try:
+                with temporary_path.open("rb") as source, destination.open("xb") as target:
+                    shutil.copyfileobj(source, target)
+            except FileExistsError as exc:
+                raise FileExistsError(f"Refusing to overwrite existing artifact: {destination}") from exc
+            except Exception:
+                destination.unlink(missing_ok=True)
+                raise
         return actual
     finally:
         temporary_path.unlink(missing_ok=True)

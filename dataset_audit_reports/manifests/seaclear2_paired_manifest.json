@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "dataset": "SeaClear2.0 (sc2_marseilles_udod)",
+  "camera_image_count": 500,
+  "sonar_image_count": 513,
+  "paired_camera_sonar_count": 491,
+  "camera_only_count": 9,
+  "sonar_only_count": 22,
+  "camera_label_audit": {
+    "label_files": 500,
+    "box_status_counts": {
+      "valid": 22899,
+      "clamped_edge": 494
+    },
+    "valid_class_counts": {
+      "1": 24,
+      "2": 18966,
+      "3": 4403
+    },
+    "dropped_examples": []
+  },
+  "sonar_label_audit": {
+    "label_files": 457,
+    "box_status_counts": {
+      "valid": 1048,
+      "invalid": 1
+    },
+    "valid_class_counts": {
+      "0": 1048
+    },
+    "dropped_examples": [
+      {
+        "file": "00183.txt",
+        "line": 2,
+        "class_id": "0",
+        "raw": "0 0.000000 0.167008 0.000000 0.079918"
+      }
+    ]
+  },
+  "class_mapping_status": "Numeric IDs 0..3 present without a local classes.yaml/names file; notice sonar_labels uses only ID '0' (1,048 valid boxes after dropping 1 zero-width box) while camera_labels uses IDs '1', '2', '3'. Confirm upstream mapping before merging labels.",
+  "paired_stems_sample": [
+    "00002",
+    "00015",
+    "00044",
+    "00045",
+    "00063",
+    "00078",
+    "00086",
+    "00088",
+    "00091",
+    "00093",
+    "00112",
+    "00117",
+    "00122",
+    "00134",
+    "00151",
+    "00164",
+    "00169",
+    "00183",
+    "00192",
+    "00204"
+  ]
+}

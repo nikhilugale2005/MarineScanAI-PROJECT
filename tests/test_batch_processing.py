@@ -12,9 +12,23 @@ from src.batch_processing import (
     review_category,
     stage_uploads,
 )
+from src.model_routing import models_for_modality
 
 
 class BatchProcessingTests(unittest.TestCase):
+    def test_model_routing_keeps_sonar_and_camera_pipelines_separate(self) -> None:
+        self.assertEqual(
+            models_for_modality("Sonar"),
+            ("sonar_yolo", "autoencoder"),
+        )
+        self.assertEqual(
+            models_for_modality("Underwater camera"),
+            ("camera_yolo", "deeplabv3", "resnet18", "efficientnet_b0"),
+        )
+        self.assertEqual(models_for_modality("Not selected"), ())
+        with self.assertRaisesRegex(ValueError, "Unsupported image modality"):
+            models_for_modality("Bathymetry")
+
     def test_stages_direct_and_zip_images_and_deduplicates_content(self) -> None:
         archive_bytes = io.BytesIO()
         with zipfile.ZipFile(archive_bytes, "w") as archive:
@@ -56,10 +70,21 @@ class BatchProcessingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             with self.assertRaisesRegex(ValueError, "expanded-size limit"):
                 stage_uploads(
-                    [("survey.zip", archive_bytes.getvalue())],
+                    [("first.jpg", b"123"), ("survey.zip", archive_bytes.getvalue())],
                     Path(temp_dir),
                     max_total_bytes=5,
                 )
+            # Atomic failure leaves no orphaned staged files behind
+            self.assertEqual(list(Path(temp_dir).iterdir()), [])
+
+    def test_skips_empty_image_files(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            result = stage_uploads(
+                [("empty.jpg", b""), ("valid.jpg", b"valid-image-bytes")],
+                Path(temp_dir),
+            )
+            self.assertEqual(result["image_count"], 1)
+            self.assertTrue(any("empty file" in msg for msg in result["errors"]))
 
     def test_rejects_batches_without_supported_images(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -98,6 +123,20 @@ class BatchProcessingTests(unittest.TestCase):
         )
         self.assertEqual(category, "Processing Failed")
         self.assertEqual(reasons, ["autoencoder inference failed"])
+
+    def test_review_reasons_include_actual_confidence_and_mse_values(self) -> None:
+        category, reasons = review_category(2, 0.02, 0.01, [0.25, 0.8])
+
+        self.assertEqual(category, "Review First")
+        self.assertIn(
+            "1 detection(s) have confidence below 0.50: 0.2500.",
+            reasons,
+        )
+        self.assertIn(
+            "Reconstruction MSE (0.0200000000) exceeds the provisional review threshold "
+            "(0.0100000000).",
+            reasons,
+        )
 
     def test_inspection_priorities_follow_the_signal_matrix(self) -> None:
         threshold = 0.01

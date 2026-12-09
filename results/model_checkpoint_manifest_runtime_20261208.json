@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T18:25:57.614845+00:00",
+  "artifacts": {
+    "sonar_yolo": {
+      "path": "models\\yolov8_best.pt",
+      "exists": true,
+      "sha256": "e09286d2ef11b3019ba940295c0b0df1cfcdc470456d896e86870b0dd70b0b4a"
+    },
+    "sonar_autoencoder": {
+      "path": "models\\sonar_autoencoder_v2_20261208.pth",
+      "exists": true,
+      "sha256": "bd9f9669208e7e3a5ee55225ad51cd3e81e9fb96db03aec2a824ca22ea2c1de2"
+    },
+    "shipwreck_unet": {
+      "path": "models\\shipwreck_unet.pth",
+      "exists": true,
+      "sha256": "cb400bc31c5da4ec5155dffb06868164459561d726481219cca8df512684d899"
+    },
+    "shipwreck_unet_v2": {
+      "path": "models\\shipwreck_unet_v2_20261208.pth",
+      "exists": true,
+      "sha256": "a53efac03b509e1dfad0f0ce695cedf28c943a9f17c2d30c00f810474f3d4c74"
+    },
+    "anomaly_threshold": {
+      "path": "results\\autoencoder\\anomaly_threshold_runtime_20261208.json",
+      "exists": true,
+      "sha256": "e6c4e4e8f2b2fd86101fc0adaa88cfc4506401e50c1ceac23c11587146d73665"
+    },
+    "camera_yolo": {
+      "path": "models\\seaclear_camera_yolo.pt",
+      "exists": true,
+      "sha256": "4fd0d5cadbf28728205da3466aa76416a86d3aa82cb66ea2995d185484ab2a6c"
+    },
+    "camera_deeplabv3": {
+      "path": "models\\camera_deeplabv3.pth",
+      "exists": true,
+      "sha256": "4af24e3917a6c237bcf74243bd081db74a9b8c7aab854820a4a3dde14ab41d8e"
+    },
+    "camera_resnet18": {
+      "path": "models\\camera_resnet18.pth",
+      "exists": true,
+      "sha256": "223d98022f6ed458e73cbea6f206e2ca58efd119c4e2a738470006196939a0eb"
+    },
+    "camera_resnet18_v2_candidate": {
+      "path": "models\\camera_resnet18_v2_20261208.pth",
+      "exists": true,
+      "sha256": "ba79e8bc95989cc24265d78e47894830b1ff09e31b9994cf1479ec9c69bb4671"
+    },
+    "camera_efficientnet_b0": {
+      "path": "models\\camera_efficientnet_b0.pth",
+      "exists": true,
+      "sha256": "fa8e3c5d4dd118190f79818f04f47a7a5ca61c1c93cf261b1533ac7a2333cd8b"
+    }
+  },
+  "saved_evaluations": {
+    "sonar_yolo": "results/evaluations/runtime_release_20261208_candidate/yolo_evaluation.json",
+    "sonar_autoencoder": "results/evaluations/runtime_release_20261208_candidate/autoencoder_evaluation.json",
+    "shipwreck_unet": "results/evaluations/shipwreck_unet_test.json",
+    "shipwreck_unet_v2": "results/evaluations/shipwreck_unet_v2_20261208_test.json",
+    "camera_yolo": "results/evaluations/camera_yolo_eval.json",
+    "camera_deeplabv3": "results/evaluations/camera_deeplabv3_eval.json",
+    "camera_resnet18": "results/evaluations/camera_resnet18_eval.json",
+    "camera_resnet18_v2_candidate": "results/evaluations/camera_resnet18_v2_20261208.json",
+    "camera_efficientnet_b0": "results/evaluations/camera_efficientnet_b0_eval.json"
+  }
+}

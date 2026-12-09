@@ -3,11 +3,12 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATASET_ROOT = ROOT_DIR / "drishti_dataset"
+AI4SHIPWRECKS_ROOT = ROOT_DIR / "datasets" / "AI4Shipwrecks" / "AI4Shipwrecks"
 DATASET_CONFIG_PATH = ROOT_DIR / "drishti.yaml"
 RESULTS_ROOT = ROOT_DIR / "results"
 AUTOENCODER_RESULTS_DIR = RESULTS_ROOT / "autoencoder"
 EVALUATIONS_ROOT = RESULTS_ROOT / "evaluations"
-DEFAULT_EVALUATION_OUTPUT_DIR = EVALUATIONS_ROOT / "final_20261105"
+DEFAULT_EVALUATION_OUTPUT_DIR = EVALUATIONS_ROOT / "runtime_release_20261208_candidate"
 TRAIN_IMAGE_DIR = DATASET_ROOT / "train" / "images"
 TRAIN_LABEL_DIR = DATASET_ROOT / "train" / "labels"
 VAL_IMAGE_DIR = DATASET_ROOT / "val" / "images"
@@ -18,8 +19,15 @@ TEST_LABEL_DIR = DATASET_ROOT / "test" / "labels"
 YOLO_CHECKPOINT_PATH = ROOT_DIR / "models" / "yolov8_best.pt"
 
 YOLO_FALLBACK_CHECKPOINT_PATH = ROOT_DIR / "runs" / "detect" / "train-3" / "weights" / "best.pt"
-AUTOENCODER_CHECKPOINT_PATH = ROOT_DIR / "models" / "sonar_autoencoder.pth"
-ANOMALY_THRESHOLD_PATH = ROOT_DIR / "results" / "autoencoder" / "anomaly_threshold.json"
+AUTOENCODER_CHECKPOINT_PATH = ROOT_DIR / "models" / "sonar_autoencoder_v2_20261208.pth"
+SHIPWRECK_SEGMENTATION_CHECKPOINT_PATH = ROOT_DIR / "models" / "shipwreck_unet.pth"
+MODALITY_CLASSIFIER_CHECKPOINT_PATH = ROOT_DIR / "models" / "modality_classifier.pth"
+SHIPWRECK_UNET_EVALUATION_PATH = EVALUATIONS_ROOT / "shipwreck_unet_test.json"
+NOAA_BATHYMETRY_XYZ_PATH = ROOT_DIR / "datasets" / "KingmanPalmyra_line_411.xyz.mb162"
+NOAA_BATHYMETRY_XML_PATH = ROOT_DIR / "datasets" / "RB1601_Multibeam.xml"
+ANOMALY_THRESHOLD_PATH = (
+    ROOT_DIR / "results" / "autoencoder" / "anomaly_threshold_runtime_20261208.json"
+)
 YOLO_EVALUATION_PATH = DEFAULT_EVALUATION_OUTPUT_DIR / "yolo_evaluation.json"
 AUTOENCODER_EVALUATION_PATH = (
     DEFAULT_EVALUATION_OUTPUT_DIR / "autoencoder_evaluation.json"

@@ -8,6 +8,7 @@ __pypackages__
 __pycache__
 **/__pycache__
 .pytest_cache
+.ultralytics
 .mypy_cache
 .ruff_cache
 .env
@@ -15,6 +16,17 @@ __pycache__
 !.env.example
 .streamlit/secrets.toml
 drishti_dataset
+datasets
+datasets_derived
+AI4Shipwrecks
+SubPipeMini
+SubPipeMini2
+sc2_marseilles_udod
+Seaclear Marine Debris Dataset
+*.zip
+*.rar
+*.tar.gz
+*.mb162
 runs
 models
 weights
@@ -41,4 +53,11 @@ notebooks
 *.sqlite3-wal
 *.sqlite3-journal
 results/inspection_history
+results/shipwreck_30epoch
+results/autoencoder/*_comparison.png
+dataset_audit_reports
+reports
 test_images
+test_image_3
+.DS_Store
+Thumbs.db

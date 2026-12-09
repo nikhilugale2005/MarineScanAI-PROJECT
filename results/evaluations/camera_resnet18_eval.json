@@ -1,0 +1,167 @@
+{
+  "architecture": "resnet18",
+  "dataset": "SeaClear Marine Debris Dataset (location-disjoint crops)",
+  "classes": [
+    "debris",
+    "animal",
+    "plant",
+    "rov"
+  ],
+  "epochs": 6,
+  "pretrained": true,
+  "train_samples": 5000,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7243805256843567,
+      "val_accuracy": 0.5104,
+      "val_macro_f1": 0.2708654844787316
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3372869741857052,
+      "val_accuracy": 0.2968,
+      "val_macro_f1": 0.21458329051668606
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.13268974614143372,
+      "val_accuracy": 0.4816,
+      "val_macro_f1": 0.33606361273985674
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.20005438883304597,
+      "val_accuracy": 0.1936,
+      "val_macro_f1": 0.18321410043186143
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.22278414428532123,
+      "val_accuracy": 0.4524,
+      "val_macro_f1": 0.2759268499805015
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.055124731895327565,
+      "val_accuracy": 0.588,
+      "val_macro_f1": 0.3532558881521075
+    }
+  ],
+  "val_metrics_lokrum_jakljan": {
+    "samples": 2500,
+    "accuracy": 0.588,
+    "macro_f1": 0.3532558881521075,
+    "per_class": {
+      "debris": {
+        "support": 1508,
+        "precision": 0.688183807439825,
+        "recall": 0.8342175066312998,
+        "f1": 0.7541966426858514
+      },
+      "animal": {
+        "support": 613,
+        "precision": 0.7156862745098039,
+        "recall": 0.23817292006525284,
+        "f1": 0.3574051407588739
+      },
+      "plant": {
+        "support": 13,
+        "precision": 0.023076923076923078,
+        "recall": 0.6923076923076923,
+        "f1": 0.04466501240694789
+      },
+      "rov": {
+        "support": 366,
+        "precision": 0.7307692307692307,
+        "recall": 0.1557377049180328,
+        "f1": 0.2567567567567568
+      }
+    },
+    "confusion_matrix": [
+      [
+        1258,
+        48,
+        182,
+        20
+      ],
+      [
+        276,
+        146,
+        190,
+        1
+      ],
+      [
+        4,
+        0,
+        9,
+        0
+      ],
+      [
+        290,
+        10,
+        9,
+        57
+      ]
+    ]
+  },
+  "test_metrics_marseille": {
+    "samples": 2500,
+    "accuracy": 0.9224,
+    "macro_f1": 0.9743441653603013,
+    "per_class": {
+      "debris": {
+        "support": 2388,
+        "precision": 0.9990900818926297,
+        "recall": 0.9195979899497487,
+        "f1": 0.9576973397296118
+      },
+      "animal": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "plant": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "rov": {
+        "support": 112,
+        "precision": 1.0,
+        "recall": 0.9821428571428571,
+        "f1": 0.9909909909909909
+      }
+    },
+    "confusion_matrix": [
+      [
+        2196,
+        61,
+        131,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        110
+      ]
+    ]
+  },
+  "checkpoint": ".\\models\\camera_resnet18.pth",
+  "note": "Marseille test split contains debris and rov labels only; Lokrum+Jakljan val evaluates all 4 classes."
+}

@@ -1,17 +1,41 @@
 .venv/
+venv/
+ENV/
 __pycache__/
 **/__pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.ultralytics/
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
+# Local datasets, archives, and derived training/evaluation splits
 drishti_dataset/
+datasets/
+datasets_derived/
+AI4Shipwrecks/
+SubPipeMini/
+SubPipeMini2/
+sc2_marseilles_udod/
+Seaclear Marine Debris Dataset/
+AI4Shipwrecks.zip
+SubPipeMini.zip
+SubPipeMini2.zip
+sc2_marseilles_udod.zip
+Seaclear Marine Debris Dataset.rar
+v1_file_metadata.tar.gz
+*.mb162
 runs/
 test_images/
+test_image_3/
 
 # Ignore model files by default; keep only the deployed checkpoints.
 models/
@@ -20,20 +44,30 @@ models/
 !models/
 !models/yolov8_best.pt
 !models/sonar_autoencoder.pth
+!models/sonar_autoencoder_v2_20261208.pth
 
 *.onnx
 *.engine
 outputs/
 results/inspection_history/
+results/shipwreck_30epoch/
+results/autoencoder/*_comparison.png
 
 # Required runtime evaluation artifacts.
 !results/autoencoder/anomaly_threshold.json
+!results/autoencoder/anomaly_threshold_runtime_20261208.json
 !results/evaluations/final_20261105/yolo_evaluation.json
 !results/evaluations/final_20261105/autoencoder_evaluation.json
+!results/evaluations/runtime_release_20261208_candidate/yolo_evaluation.json
+!results/evaluations/runtime_release_20261208_candidate/autoencoder_evaluation.json
+!results/evaluations/modality_classifier_eval.json
 
 data/
 .local/
 annotation_check.jpg
+Thumbs.db
+desktop.ini
+.DS_Store
 *.log
 *.tmp
 *.temp

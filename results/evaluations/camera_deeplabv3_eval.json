@@ -1,0 +1,114 @@
+{
+  "architecture": "DeepLabV3+ (MobileNetV3-Large)",
+  "dataset": "SeaClear Marine Debris Dataset (location-disjoint camera masks)",
+  "classes": [
+    "background",
+    "debris",
+    "animal",
+    "plant",
+    "rov"
+  ],
+  "epochs": 6,
+  "train_images": 600,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6001947019497553,
+      "val_mean_iou": 0.2031496471912328,
+      "val_mean_dice": 0.2219451976164574
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.251686726808548,
+      "val_mean_iou": 0.2338114959226464,
+      "val_mean_dice": 0.2762653905797808
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.19860017975171407,
+      "val_mean_iou": 0.239996884199021,
+      "val_mean_dice": 0.27949258486446077
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.16423089762528736,
+      "val_mean_iou": 0.19972505045577243,
+      "val_mean_dice": 0.21694016391162757
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1407732426126798,
+      "val_mean_iou": 0.21256203701419157,
+      "val_mean_dice": 0.2352429951042334
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.12487617830435435,
+      "val_mean_iou": 0.21448129232520102,
+      "val_mean_dice": 0.23798280435061794
+    }
+  ],
+  "val_metrics_lokrum_jakljan": {
+    "mean_iou": 0.239996884199021,
+    "mean_dice": 0.27949258486446077,
+    "per_class": {
+      "background": {
+        "iou": 0.9649030109240178,
+        "dice": 0.9821380552216278,
+        "pixels": 28539230
+      },
+      "debris": {
+        "iou": 0.16086370052804935,
+        "dice": 0.2771448542234136,
+        "pixels": 457359
+      },
+      "animal": {
+        "iou": 0.07421770954303795,
+        "dice": 0.13818001487726259,
+        "pixels": 84171
+      },
+      "plant": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "pixels": 19090
+      },
+      "rov": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "pixels": 306589
+      }
+    }
+  },
+  "test_metrics_marseille": {
+    "mean_iou": 0.3433148272199706,
+    "mean_dice": 0.3784470863472403,
+    "per_class": {
+      "background": {
+        "iou": 0.9389350095168009,
+        "dice": 0.9685059116558956,
+        "pixels": 27764237
+      },
+      "debris": {
+        "iou": 0.09100947214311088,
+        "dice": 0.16683534738582526,
+        "pixels": 1717777
+      },
+      "animal": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "pixels": 0
+      },
+      "plant": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "pixels": 0
+      },
+      "rov": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "pixels": 9186
+      }
+    }
+  },
+  "checkpoint": ".\\models\\camera_deeplabv3.pth"
+}

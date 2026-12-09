@@ -1,0 +1,18 @@
+{
+  "model": "YOLOv8n (SeaClear camera 40-class detector)",
+  "dataset_yaml": ".\\datasets_derived\\seaclear_camera_yolo\\seaclear_camera.yaml",
+  "epochs": 5,
+  "checkpoint": ".\\models\\seaclear_camera_yolo.pt",
+  "val_metrics_lokrum_jakljan": {
+    "precision": 0.2360460505611576,
+    "recall": 0.06641872564451226,
+    "map50": 0.04651973408369339,
+    "map50_95": 0.02798628867793853
+  },
+  "test_metrics_marseille": {
+    "precision": 0.5994855912682772,
+    "recall": 0.25462827208648364,
+    "map50": 0.3044958221237574,
+    "map50_95": 0.21266503365428346
+  }
+}

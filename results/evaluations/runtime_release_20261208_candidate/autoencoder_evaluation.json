@@ -1,0 +1,53 @@
+{
+  "split": "val",
+  "images_evaluated": 630,
+  "device": "cuda",
+  "checkpoint": "models\\sonar_autoencoder_v2_20261208.pth",
+  "checkpoint_sha256": "bd9f9669208e7e3a5ee55225ad51cd3e81e9fb96db03aec2a824ca22ea2c1de2",
+  "threshold_checkpoint_sha256": "bd9f9669208e7e3a5ee55225ad51cd3e81e9fb96db03aec2a824ca22ea2c1de2",
+  "threshold": 0.020408369880169624,
+  "threshold_type": "provisional_95th_percentile",
+  "mean_mse": 0.008642155542694372,
+  "median_mse": 0.0073457518592476845,
+  "std_mse": 0.006224647785760953,
+  "min_mse": 0.00019631808390840888,
+  "p95_mse": 0.02040837071835994,
+  "p99_mse": 0.026213067397475243,
+  "max_mse": 0.03241069242358208,
+  "images_above_threshold": 32,
+  "images_at_or_below_threshold": 598,
+  "ground_truth_anomaly_labels_available": false,
+  "samples": [
+    {
+      "category": "low_error",
+      "image": "bg_1693569340.770_x1500.jpg",
+      "mse": 0.00019631808390840888
+    },
+    {
+      "category": "low_error",
+      "image": "bg_1693569221.750_x1000.jpg",
+      "mse": 0.00036848511081188917
+    },
+    {
+      "category": "low_error",
+      "image": "bg_1693569250.750_x1500.jpg",
+      "mse": 0.0003693184698931873
+    },
+    {
+      "category": "high_error",
+      "image": "synth_ghost_net_00017.png",
+      "mse": 0.03241069242358208
+    },
+    {
+      "category": "high_error",
+      "image": "wreckR_ship-099_png.rf.fe87ee1ac48b1776bb9e7e00e3dfb589.jpg",
+      "mse": 0.0293575432151556
+    },
+    {
+      "category": "high_error",
+      "image": "wreckR_ship-028_png.rf.cf785926dbec52131cd1e95de48f0fee.jpg",
+      "mse": 0.028451312333345413
+    }
+  ],
+  "interpretation": "Reconstruction error is a review signal, not a debris probability or confirmed anomaly classification."
+}

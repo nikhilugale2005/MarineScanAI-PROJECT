@@ -19,4 +19,7 @@ jobs:
       - name: Install project requirements
         run: python -m pip install -r requirements.txt
       - name: Run unit tests
+        env:
+          MPLBACKEND: Agg
+          YOLO_CONFIG_DIR: ${{ runner.temp }}/yolo_cfg
         run: python -m unittest discover -s tests -v

@@ -1,52 +1,32 @@
 [theme]
+base = "light"
 font = "sans serif"
 headingFont = "sans serif"
-baseRadius = "medium"
+baseRadius = "large"
 showWidgetBorder = true
+showSidebarBorder = true
+baseFontSize = 16
+baseFontWeight = 400
+headingFontSizes = ["2.35rem", "1.9rem", "1.55rem", "1.25rem", "1.08rem", "1rem"]
+headingFontWeights = [750, 700, 650, 650, 600, 600]
+paddingTop = "1.3rem"
+paddingBottom = "2rem"
+primaryColor = "#087FA8"
+backgroundColor = "#EAF5FC"
+secondaryBackgroundColor = "#F4FAFE"
+textColor = "#0B2D4A"
+borderColor = "#CDE2EF"
+buttonRadius = "large"
 chartCategoricalColors = [
-  "#3D9791",
-  "#F3A51A",
-  "#D7BE94",
-  "#A54832",
-  "#7A5A43",
-  "#28736F",
+  "#78D5E4",
+  "#D7AE72",
+  "#A8B9CE",
+  "#E57D77",
+  "#70C7A3",
 ]
-
-[theme.light]
-primaryColor = "#28736F"
-backgroundColor = "#F0F7F8"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#2D2924"
-borderColor = "#C9DEE2"
-
-[theme.light.sidebar]
-backgroundColor = "#082D46"
-secondaryBackgroundColor = "#10445B"
-textColor = "#F7F3EA"
-primaryColor = "#28736F"
-
-[theme.dark]
-primaryColor = "#5CAB9F"
-backgroundColor = "#101F28"
-secondaryBackgroundColor = "#192F38"
-textColor = "#F7F3EA"
-borderColor = "#36525D"
-chartCategoricalColors = [
-  "#3D9791",
-  "#F3A51A",
-  "#D7BE94",
-  "#A54832",
-  "#7A5A43",
-  "#5CAB9F",
-]
-
-[theme.dark.sidebar]
-backgroundColor = "#071B29"
-secondaryBackgroundColor = "#0E303F"
-textColor = "#F7F3EA"
-primaryColor = "#5CAB9F"
 
 [server]
+address = "127.0.0.1"
 maxUploadSize = 25
 enableStaticServing = true
 

@@ -1,0 +1,191 @@
+{
+  "architecture": "efficientnet_b0",
+  "dataset": "SeaClear Marine Debris Dataset (location-disjoint crops)",
+  "classes": [
+    "debris",
+    "animal",
+    "plant",
+    "rov"
+  ],
+  "epochs": 10,
+  "pretrained": true,
+  "train_samples": 8000,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5231452603060752,
+      "val_accuracy": 0.5196,
+      "val_macro_f1": 0.3431481311172673
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.323949765934376,
+      "val_accuracy": 0.3892,
+      "val_macro_f1": 0.26769634003962717
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.24704483581369277,
+      "val_accuracy": 0.63,
+      "val_macro_f1": 0.42844959392573456
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.18732760740583762,
+      "val_accuracy": 0.5144,
+      "val_macro_f1": 0.28533522214646045
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.19052469711715822,
+      "val_accuracy": 0.5456,
+      "val_macro_f1": 0.3876102078259093
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.18698037668433973,
+      "val_accuracy": 0.6176,
+      "val_macro_f1": 0.4408600666734314
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.10634201895562001,
+      "val_accuracy": 0.6196,
+      "val_macro_f1": 0.3974062708904359
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.11062226050812751,
+      "val_accuracy": 0.6348,
+      "val_macro_f1": 0.4181964997754802
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0679324606138398,
+      "val_accuracy": 0.5944,
+      "val_macro_f1": 0.38481416040472166
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.07480254921485176,
+      "val_accuracy": 0.614,
+      "val_macro_f1": 0.4315738207787673
+    }
+  ],
+  "val_metrics_lokrum_jakljan": {
+    "samples": 2500,
+    "accuracy": 0.6176,
+    "macro_f1": 0.4408600666734314,
+    "per_class": {
+      "debris": {
+        "support": 1508,
+        "precision": 0.7690707350901526,
+        "recall": 0.7354111405835544,
+        "f1": 0.751864406779661
+      },
+      "animal": {
+        "support": 613,
+        "precision": 0.596401028277635,
+        "recall": 0.37846655791190864,
+        "f1": 0.46307385229540915
+      },
+      "plant": {
+        "support": 13,
+        "precision": 0.05921052631578947,
+        "recall": 0.6923076923076923,
+        "f1": 0.10909090909090909
+      },
+      "rov": {
+        "support": 366,
+        "precision": 0.37524177949709864,
+        "recall": 0.5300546448087432,
+        "f1": 0.43941109852774635
+      }
+    },
+    "confusion_matrix": [
+      [
+        1109,
+        135,
+        99,
+        165
+      ],
+      [
+        188,
+        232,
+        35,
+        158
+      ],
+      [
+        2,
+        2,
+        9,
+        0
+      ],
+      [
+        143,
+        20,
+        9,
+        194
+      ]
+    ]
+  },
+  "test_metrics_marseille": {
+    "samples": 2500,
+    "accuracy": 0.744,
+    "macro_f1": 0.6608005521049,
+    "per_class": {
+      "debris": {
+        "support": 2388,
+        "precision": 0.9988584474885844,
+        "recall": 0.7328308207705193,
+        "f1": 0.8454106280193238
+      },
+      "animal": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "plant": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "rov": {
+        "support": 112,
+        "precision": 0.3142857142857143,
+        "recall": 0.9821428571428571,
+        "f1": 0.4761904761904762
+      }
+    },
+    "confusion_matrix": [
+      [
+        1750,
+        398,
+        0,
+        240
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        110
+      ]
+    ]
+  },
+  "checkpoint": "models\\camera_efficientnet_b0_v2_20261208.pth",
+  "note": "Marseille test split contains debris and rov labels only; Lokrum+Jakljan val evaluates all 4 classes."
+}

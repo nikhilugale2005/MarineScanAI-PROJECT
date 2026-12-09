@@ -1,0 +1,44 @@
+{
+  "evaluation_date_utc": "2026-12-08T10:22:49.759246+00:00",
+  "split": "DRISHTI test",
+  "device": "cuda",
+  "input": "grayscale 128x128, tensor values [0,1]",
+  "metric": "per-image pixel-mean squared reconstruction error",
+  "ground_truth_anomaly_labels_available": false,
+  "threshold_applied": false,
+  "interpretation": "Reconstruction quality comparison only; these results do not measure anomaly-detection precision, recall, or accuracy.",
+  "training": {
+    "epochs": 10,
+    "batch_size": 16,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "MSELoss",
+    "train_images": 3875,
+    "best_validation_mse": 0.008642,
+    "random_seed": null
+  },
+  "checkpoints": {
+    "baseline": {
+      "checkpoint": "models\\sonar_autoencoder.pth",
+      "sha256": "307e3ccc0c5ea3490d168c10be2b08ad9eed40f4221f518f398e24f239c32f47",
+      "images_evaluated": 700,
+      "mean_mse": 0.24940110833367465,
+      "median_mse": 0.27382132411003113,
+      "std_mse": 0.0956094508949212,
+      "p95_mse": 0.3721062168478966,
+      "p99_mse": 0.39719430685043333,
+      "max_mse": 0.4050958752632141
+    },
+    "candidate": {
+      "checkpoint": "models\\sonar_autoencoder_v2_20261208.pth",
+      "sha256": "bd9f9669208e7e3a5ee55225ad51cd3e81e9fb96db03aec2a824ca22ea2c1de2",
+      "images_evaluated": 700,
+      "mean_mse": 0.007751774515033633,
+      "median_mse": 0.006794767454266548,
+      "std_mse": 0.005248692944701345,
+      "p95_mse": 0.018077067285776134,
+      "p99_mse": 0.02371915619820356,
+      "max_mse": 0.032486557960510254
+    }
+  }
+}

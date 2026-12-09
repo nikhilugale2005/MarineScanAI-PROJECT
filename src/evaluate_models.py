@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -20,6 +21,7 @@ from PIL import Image
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+os.environ.setdefault("YOLO_CONFIG_DIR", str(PROJECT_ROOT / ".ultralytics"))
 
 from src.config import (
     ANOMALY_THRESHOLD_PATH,
@@ -213,7 +215,7 @@ def evaluate_yolo(split: str, output_dir: Path) -> dict:
         batch=YOLO_EVALUATION_BATCH_SIZE,
         workers=0,
         conf=YOLO_METRIC_CONFIDENCE,
-        iou=YOLO_METRIC_NMS_IOU,
+        iou=YOLO_NMS_IOU,
         plots=True,
         save_json=False,
         project=str(yolo_output),
@@ -291,7 +293,7 @@ def evaluate_yolo(split: str, output_dir: Path) -> dict:
             "batch": YOLO_EVALUATION_BATCH_SIZE,
             "workers": 0,
             "confidence_for_metric_curve": YOLO_METRIC_CONFIDENCE,
-            "nms_iou_for_metric_curve": YOLO_METRIC_NMS_IOU,
+            "nms_iou_for_metric_curve": YOLO_NMS_IOU,
             "plots": True,
         },
         "aggregate": aggregate,
@@ -402,6 +404,8 @@ def evaluate_autoencoder(output_dir: Path, limit: int | None = None) -> dict:
         "images_evaluated": len(errors),
         "device": str(DEVICE),
         "checkpoint": str(AUTOENCODER_CHECKPOINT_PATH.relative_to(ROOT_DIR)),
+        "checkpoint_sha256": _sha256(AUTOENCODER_CHECKPOINT_PATH),
+        "threshold_checkpoint_sha256": _sha256(AUTOENCODER_CHECKPOINT_PATH),
         "threshold": threshold,
         "threshold_type": "provisional_95th_percentile",
         "mean_mse": float(np.mean(errors)),

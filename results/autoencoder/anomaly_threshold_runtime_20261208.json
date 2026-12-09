@@ -1,0 +1,12 @@
+{
+  "validation_images_evaluated": 630,
+  "mean_mse": 0.008642155539437516,
+  "median_mse": 0.007345751626417041,
+  "percentile_95_mse": 0.020408369880169624,
+  "percentile_99_mse": 0.026213067397475243,
+  "threshold_percentile": 95,
+  "threshold_split": "val",
+  "threshold_type": "provisional_95th_percentile",
+  "checkpoint": ".\\models\\sonar_autoencoder_v2_20261208.pth",
+  "checkpoint_sha256": "bd9f9669208e7e3a5ee55225ad51cd3e81e9fb96db03aec2a824ca22ea2c1de2"
+}

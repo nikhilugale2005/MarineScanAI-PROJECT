@@ -84,7 +84,24 @@ class TestSchemaMigration(unittest.TestCase):
                 connection.close()
 
             self.assertTrue(
-                {"original_path", "reconstruction_path", "error_map_path"}.issubset(columns)
+                {
+                    "original_path",
+                    "reconstruction_path",
+                    "error_map_path",
+                    "modality",
+                    "predicted_modality",
+                    "modality_confidence",
+                    "modality_override",
+                    "selected_models",
+                    "classification_error",
+                    "model_status",
+                    "camera_outputs",
+                    "camera_annotated_path",
+                    "camera_segmentation_path",
+                    "unet_overlay_path",
+                    "unet_mask_path",
+                    "unet_foreground_coverage",
+                }.issubset(columns)
             )
             self.assertEqual(legacy_scan, ("legacy-scan", "Confirmed"))
 
@@ -210,6 +227,15 @@ class TestScans(unittest.TestCase):
     def test_get_scan_missing_returns_none(self):
         self.assertIsNone(db.get_scan("no-such-id", db_path=self.dbp))
 
+    def test_delete_scan_removes_record(self):
+        scan = _make_scan(self.pid, self.dbp, sha256="delete-me")
+
+        self.assertTrue(db.delete_scan(scan["id"], db_path=self.dbp))
+        self.assertIsNone(db.get_scan(scan["id"], db_path=self.dbp))
+
+    def test_delete_scan_reports_missing_record(self):
+        self.assertFalse(db.delete_scan("no-such-id", db_path=self.dbp))
+
     def test_list_scans_all(self):
         _make_scan(self.pid, self.dbp, sha256="s1", filename="img1.jpg")
         _make_scan(self.pid, self.dbp, sha256="s2", filename="img2.jpg")
@@ -246,10 +272,27 @@ class TestScans(unittest.TestCase):
             scan["id"],
             review_status="Reviewed",
             reviewer_notes="Looks fine",
+            reviewer_identity="reviewer@example.org",
             db_path=self.dbp,
         )
         self.assertEqual(updated["review_status"], "Reviewed")
         self.assertEqual(updated["reviewer_notes"], "Looks fine")
+        events = db.list_review_events(scan["id"], db_path=self.dbp)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["reviewer_identity"], "reviewer@example.org")
+        self.assertEqual(events[0]["previous_status"], "Unreviewed")
+        self.assertEqual(events[0]["new_status"], "Reviewed")
+        self.assertEqual(events[0]["new_notes"], "Looks fine")
+
+    def test_update_review_does_not_log_unchanged_decision(self):
+        scan = _make_scan(self.pid, self.dbp, sha256="unchanged-review")
+        db.update_review(
+            scan["id"],
+            review_status="Unreviewed",
+            reviewer_notes="",
+            db_path=self.dbp,
+        )
+        self.assertEqual(db.list_review_events(scan["id"], db_path=self.dbp), [])
 
     def test_update_review_missing_raises(self):
         with self.assertRaises(ValueError):
@@ -266,6 +309,45 @@ class TestScans(unittest.TestCase):
         scan = _make_scan(self.pid, self.dbp, sha256="mh", model_hashes=mh)
         fetched = db.get_scan(scan["id"], db_path=self.dbp)
         self.assertEqual(fetched["model_hashes"], mh)
+
+    def test_modality_and_model_outputs_roundtrip(self):
+        scan = _make_scan(
+            self.pid,
+            self.dbp,
+            sha256="camera-output",
+            modality="Underwater camera",
+            predicted_modality="Sonar",
+            modality_confidence=0.93,
+            modality_override=True,
+            selected_models=["camera_yolo", "resnet18"],
+            classification_error="none",
+            model_status={"camera_yolo": "Processed", "autoencoder": "Not applicable"},
+            camera_outputs={
+                "classifications": {
+                    "resnet18": {"class_name": "debris", "score": 0.8}
+                }
+            },
+            camera_annotated_path="camera_annotated.png",
+            camera_segmentation_path="camera_segmentation.png",
+            unet_overlay_path="unet_overlay.png",
+            unet_mask_path="unet_mask.png",
+            unet_foreground_coverage=0.25,
+        )
+
+        fetched = db.get_scan(scan["id"], db_path=self.dbp)
+        self.assertEqual(fetched["modality"], "Underwater camera")
+        self.assertEqual(fetched["predicted_modality"], "Sonar")
+        self.assertEqual(fetched["modality_confidence"], 0.93)
+        self.assertEqual(fetched["modality_override"], 1)
+        self.assertEqual(fetched["selected_models"], ["camera_yolo", "resnet18"])
+        self.assertEqual(fetched["classification_error"], "none")
+        self.assertEqual(fetched["model_status"]["camera_yolo"], "Processed")
+        self.assertEqual(
+            fetched["camera_outputs"]["classifications"]["resnet18"]["class_name"],
+            "debris",
+        )
+        self.assertEqual(fetched["camera_annotated_path"], "camera_annotated.png")
+        self.assertEqual(fetched["unet_foreground_coverage"], 0.25)
 
     def test_artifact_paths_roundtrip(self):
         scan = _make_scan(
@@ -356,6 +438,85 @@ class TestProjectStats(unittest.TestCase):
         self._insert("m2", mse=0.4)
         stats = db.get_project_stats(self.pid, db_path=self.dbp)
         self.assertAlmostEqual(stats["mean_mse"], 0.3, places=5)
+
+
+class TestArtifactCleanup(unittest.TestCase):
+    def setUp(self):
+        self.dbp = _mkdb()
+        self.project = db.create_project("ArtifactProject", db_path=self.dbp)
+        self.pid = self.project["id"]
+        self._artifacts = tempfile.TemporaryDirectory()
+        self.artifact_root = Path(self._artifacts.name)
+
+    def tearDown(self):
+        self._artifacts.cleanup()
+        try:
+            os.unlink(self.dbp)
+        except OSError:
+            pass
+
+    def test_delete_removes_unreferenced_artifact_inside_root(self) -> None:
+        artifact = self.artifact_root / "a.jpg"
+        artifact.write_bytes(b"a")
+        scan = _make_scan(
+            self.pid,
+            self.dbp,
+            sha256="cleanup-one",
+            original_path=str(artifact),
+            db_path=self.dbp,
+        )
+        deleted = db.delete_scan_and_unreferenced_artifacts(
+            scan["id"],
+            artifact_root=self.artifact_root,
+            db_path=self.dbp,
+        )
+        self.assertTrue(deleted)
+        self.assertFalse(artifact.exists())
+
+    def test_delete_preserves_artifact_referenced_by_another_scan(self) -> None:
+        artifact = self.artifact_root / "shared.jpg"
+        artifact.write_bytes(b"shared")
+        first = _make_scan(
+            self.pid,
+            self.dbp,
+            sha256="cleanup-first",
+            original_path=str(artifact),
+            db_path=self.dbp,
+        )
+        second = _make_scan(
+            self.pid,
+            self.dbp,
+            sha256="cleanup-second",
+            original_path=str(artifact),
+            db_path=self.dbp,
+        )
+        deleted = db.delete_scan_and_unreferenced_artifacts(
+            first["id"],
+            artifact_root=self.artifact_root,
+            db_path=self.dbp,
+        )
+        self.assertTrue(deleted)
+        self.assertTrue(artifact.exists())
+        self.assertIsNotNone(db.get_scan(second["id"], db_path=self.dbp))
+
+    def test_delete_never_removes_artifact_outside_root(self) -> None:
+        with tempfile.TemporaryDirectory() as outside_directory:
+            outside = Path(outside_directory) / "outside.jpg"
+            outside.write_bytes(b"outside")
+            scan = _make_scan(
+                self.pid,
+                self.dbp,
+                sha256="cleanup-outside",
+                original_path=str(outside),
+                db_path=self.dbp,
+            )
+            deleted = db.delete_scan_and_unreferenced_artifacts(
+                scan["id"],
+                artifact_root=self.artifact_root,
+                db_path=self.dbp,
+            )
+            self.assertTrue(deleted)
+            self.assertTrue(outside.exists())
 
 
 class TestSearchScans(unittest.TestCase):

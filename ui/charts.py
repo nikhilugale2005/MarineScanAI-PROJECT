@@ -11,8 +11,6 @@ Every chart:
 
 NOTE: Plotly is the preferred backend. If not installed, charts fall back to
 Matplotlib automatically via the _HAS_PLOTLY flag.
-
-TODO: Install plotly (e.g. `pip install plotly`) to enable interactive charts.
 """
 from __future__ import annotations
 
@@ -47,7 +45,7 @@ try:
 
     _HAS_PLOTLY = True
 except ModuleNotFoundError:  # pragma: no cover
-    _HAS_PLOTLY = False  # TODO: run `pip install plotly` to enable interactive charts
+    _HAS_PLOTLY = False
 
 
 # ---------------------------------------------------------------------------

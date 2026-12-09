@@ -2,34 +2,48 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
-from scripts.dataset_qa.compare_boxes import calculate_iou
-from scripts.dataset_qa.visualize_annotations import annotate_image
+from src.segmentation import validate_ai4shipwrecks_dataset
 
 
-class DatasetVisualizationTests(unittest.TestCase):
-    def test_calculate_iou(self) -> None:
-        self.assertAlmostEqual(calculate_iou([0, 0, 2, 2], [1, 1, 3, 3]), 1 / 7)
-        self.assertEqual(calculate_iou([0, 0, 0, 0], [1, 1, 2, 2]), 0.0)
-
-    def test_annotate_image_writes_yolo_box_visualization(self) -> None:
+class DatasetValidationTests(unittest.TestCase):
+    def test_validator_reports_paired_splits_and_no_cross_split_duplicates(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
-            image_path = root / "sample.png"
-            label_path = root / "sample.txt"
-            output_path = root / "sample_annotated.png"
-            Image.new("RGB", (100, 80), "black").save(image_path)
-            label_path.write_text("2 0.5 0.5 0.4 0.5\n", encoding="utf-8")
+            for split, filename, pixel_value in (
+                ("train", "training", 100),
+                ("test", "held_out", 101),
+            ):
+                image_dir = root / split / "images"
+                mask_dir = root / split / "labels"
+                image_dir.mkdir(parents=True)
+                mask_dir.mkdir(parents=True)
+                Image.fromarray(
+                    np.full((32, 48), pixel_value, dtype=np.uint8)
+                ).save(
+                    image_dir / f"{filename}.png"
+                )
+                Image.fromarray(np.zeros((32, 48), dtype=np.uint8)).save(
+                    mask_dir / f"{filename}.png"
+                )
 
-            result = annotate_image(image_path, label_path, output_path)
-            self.assertEqual(result, output_path)
-            with Image.open(output_path) as annotated:
-                self.assertEqual(annotated.size, (100, 80))
-                self.assertGreater(len(annotated.getcolors(maxcolors=1000) or []), 1)
+            report = validate_ai4shipwrecks_dataset(root)
 
-            with self.assertRaisesRegex(FileExistsError, "Refusing to overwrite"):
-                annotate_image(image_path, label_path, output_path)
+            self.assertTrue(report["validation"]["image_mask_pairs_match"])
+            self.assertEqual(report["splits"]["train"]["paired_count"], 1)
+            self.assertEqual(report["splits"]["test"]["empty_mask_count"], 1)
+            self.assertEqual(
+                report["validation"]["identical_train_test_image_hashes"],
+                0,
+            )
+
+    def test_validator_rejects_missing_official_split(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            with self.assertRaisesRegex(FileNotFoundError, "images and labels"):
+                validate_ai4shipwrecks_dataset(root)
 
 
 if __name__ == "__main__":

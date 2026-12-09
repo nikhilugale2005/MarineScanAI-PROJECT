@@ -1,0 +1,165 @@
+{
+  "architecture": "resnet18-modality-v1",
+  "created_at": "2026-12-08T14:05:34.228365+00:00",
+  "checkpoint": "models\\modality_classifier.pth",
+  "device": "cuda",
+  "epochs": 5,
+  "training_sample_count": 7766,
+  "training_samples_by_class": {
+    "Sonar": 3875,
+    "Underwater camera": 3891
+  },
+  "validation_sample_count": 1908,
+  "test_sample_count": 4141,
+  "class_mapping": {
+    "0": "Sonar",
+    "1": "Underwater camera"
+  },
+  "validation": {
+    "sample_count": 1908,
+    "accuracy": 1.0,
+    "confusion_matrix": [
+      [
+        630,
+        0
+      ],
+      [
+        0,
+        1278
+      ]
+    ],
+    "per_class": {
+      "Sonar": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 630
+      },
+      "Underwater camera": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1278
+      }
+    },
+    "abstention": {
+      "confidence_threshold": 0.55,
+      "accepted_count": 1908,
+      "coverage": 1.0,
+      "accepted_accuracy": 1.0,
+      "uncertain_count": 0
+    }
+  },
+  "test": {
+    "sample_count": 4141,
+    "accuracy": 1.0,
+    "confusion_matrix": [
+      [
+        700,
+        0
+      ],
+      [
+        0,
+        3441
+      ]
+    ],
+    "per_class": {
+      "Sonar": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 700
+      },
+      "Underwater camera": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3441
+      }
+    },
+    "abstention": {
+      "confidence_threshold": 0.55,
+      "accepted_count": 4141,
+      "coverage": 1.0,
+      "accepted_accuracy": 1.0,
+      "uncertain_count": 0
+    }
+  },
+  "external_test": {
+    "dataset": "SeaClear2.0 paired camera and side-scan sonar imagery",
+    "split": "all audited image files; excluded from training and threshold calibration",
+    "sample_count": 1013,
+    "accuracy": 1.0,
+    "confusion_matrix": [
+      [
+        513,
+        0
+      ],
+      [
+        0,
+        500
+      ]
+    ],
+    "per_class": {
+      "Sonar": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 513
+      },
+      "Underwater camera": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 500
+      }
+    },
+    "abstention": {
+      "confidence_threshold": 0.55,
+      "accepted_count": 1013,
+      "coverage": 1.0,
+      "accepted_accuracy": 1.0,
+      "uncertain_count": 0
+    }
+  },
+  "temperature": 0.575035572052002,
+  "confidence_threshold": 0.55,
+  "split_provenance": {
+    "sonar": "DRISHTI train/val/test file splits; SubPipeMini2 is excluded because its timestamps overlap DRISHTI.",
+    "camera": "SeaClear site-disjoint train/val/test split; test is the held-out Marseille site."
+  },
+  "limitations": [
+    "Unknown / Uncertain is a confidence-based abstention, not a separately trained unknown class.",
+    "Validation and test only cover DRISHTI sonar and SeaClear underwater-camera imagery.",
+    "Images from unrepresented sensors, processing pipelines, or domains may be misclassified; manual override remains available.",
+    "Modality prediction identifies image type only and does not indicate objects or hazards."
+  ],
+  "epochs_detail": [
+    {
+      "epoch": 1,
+      "training_loss": 0.02380166835832746,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.002895632732192388,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.0013823756123897161,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 4,
+      "training_loss": 0.0013515552412715888,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 5,
+      "training_loss": 0.0019370058662784896,
+      "validation_accuracy": 1.0
+    }
+  ],
+  "evaluation_updated_at": "2026-12-08T14:12:18.595034+00:00"
+}

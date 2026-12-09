@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 from datetime import datetime
 from pathlib import Path
@@ -19,6 +20,14 @@ from src.inference import load_autoencoder_model, preprocess_autoencoder_image
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
+def checkpoint_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Calibrate a provisional autoencoder MSE threshold.")
     parser.add_argument(
@@ -27,6 +36,12 @@ def main() -> None:
         default=None,
         help="New JSON output path; defaults to a timestamped sibling of the current threshold.",
     )
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        default=AUTOENCODER_CHECKPOINT_PATH,
+        help="Autoencoder checkpoint to calibrate; its SHA-256 is saved with the threshold.",
+    )
     args = parser.parse_args()
     output_path = args.output or ANOMALY_THRESHOLD_PATH.with_name(
         f"anomaly_threshold_{datetime.now():%Y%m%d_%H%M%S}.json"
@@ -34,13 +49,13 @@ def main() -> None:
     if output_path.exists():
         raise FileExistsError(f"Refusing to overwrite existing threshold file: {output_path}")
 
-    if not AUTOENCODER_CHECKPOINT_PATH.exists():
-        raise FileNotFoundError(f"Model not found: {AUTOENCODER_CHECKPOINT_PATH}")
+    if not args.checkpoint.exists():
+        raise FileNotFoundError(f"Model not found: {args.checkpoint}")
 
     if not VAL_IMAGE_DIR.exists():
         raise FileNotFoundError(f"Validation images not found: {VAL_IMAGE_DIR}")
 
-    model = load_autoencoder_model(AUTOENCODER_CHECKPOINT_PATH, DEVICE)
+    model = load_autoencoder_model(args.checkpoint, DEVICE)
 
     image_paths = []
     for ext in ("*.jpg", "*.jpeg", "*.png", "*.bmp", "*.webp"):
@@ -83,6 +98,8 @@ def main() -> None:
         "threshold_percentile": ANOMALY_THRESHOLD_PERCENTILE,
         "threshold_split": "val",
         "threshold_type": f"provisional_{ANOMALY_THRESHOLD_PERCENTILE}th_percentile",
+        "checkpoint": str(args.checkpoint.resolve()),
+        "checkpoint_sha256": checkpoint_sha256(args.checkpoint),
     }
 
     output_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
