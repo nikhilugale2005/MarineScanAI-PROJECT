@@ -64,7 +64,7 @@ The DRISHTI dataset is not included in this repository. Download it from [the DR
 - Optional shipwreck U-Net checkpoint: `models/shipwreck_unet.pth` (created by the training command below).
 - Provisional threshold: `results/autoencoder/anomaly_threshold_runtime_20261208.json`.
 
-Camera checkpoints and the modality-classifier checkpoint are local-only and are not included in a clean checkout until their dataset-derived weight redistribution rights and an approved download source are confirmed. Without the modality checkpoint, images require manual modality confirmation; camera model outputs are unavailable until their checkpoints are supplied locally. Do not add these weights to a public repository before rights are verified.
+The deployed Batch Analysis and Underwater Camera Models workflows require these checkpoints: `models/modality_classifier.pth`, `models/seaclear_camera_yolo.pt`, `models/camera_deeplabv3.pth`, `models/camera_resnet18.pth`, and `models/camera_efficientnet_b0.pth`. `.gitignore` explicitly allows these files so they can be included in a private deployment. Keep the GitHub repository private while redistribution rights for their dataset-derived weights are unverified; do not publish them in a public repository without confirming those rights. If any checkpoint is absent from a deployment, that model cannot run and modality prediction falls back to manual selection.
 
 The primary application requires the YOLO and autoencoder checkpoints plus the threshold JSON. `python scripts/operational_check.py` verifies required files and checkpoint/report provenance before use. The Shipwreck Segmentation page additionally requires the optional U-Net checkpoint. Model binaries are local artifacts; confirm redistribution rights before publishing weights or dataset-derived images.
 
@@ -143,7 +143,7 @@ The evaluation reports thresholded binary-mask precision, recall, Dice, and IoU;
 
 ## Deploy on Streamlit Community Cloud
 
-1. After reviewing the files and redistribution rights, push the application source, `requirements.txt`, `.streamlit/config.toml`, required assets, baseline model checkpoints, and the required threshold/evaluation JSON files to a GitHub repository. Include a trained U-Net checkpoint only if its dataset/model rights permit redistribution.
+1. Keep the GitHub repository private until the dataset-derived model weights' redistribution rights are confirmed. Push the application source, `requirements.txt`, `.streamlit/config.toml`, required assets, baseline checkpoints, the five modality/camera checkpoints listed above, and the required threshold/evaluation JSON files. Include a trained U-Net checkpoint only if its dataset/model rights permit redistribution.
 2. In Streamlit Community Cloud, create an app from that repository and branch, set the app file to `app.py`, and select Python 3.11.
 3. Deploy, then check the app logs and verify that the baseline models and required JSON files load. The segmentation page needs its optional checkpoint. Cloud runs without CUDA, so inference uses CPU and may be slower than the local CUDA environment.
 4. The saved YOLO metrics have a checkpoint-hash mismatch as documented above. Do not present them as evaluation of the currently configured YOLO checkpoint.

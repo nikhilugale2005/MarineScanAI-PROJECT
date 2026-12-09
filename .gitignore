@@ -45,6 +45,12 @@ models/
 !models/yolov8_best.pt
 !models/sonar_autoencoder.pth
 !models/sonar_autoencoder_v2_20261208.pth
+# Required by Batch Analysis and the Underwater Camera Models page.
+!models/modality_classifier.pth
+!models/seaclear_camera_yolo.pt
+!models/camera_deeplabv3.pth
+!models/camera_resnet18.pth
+!models/camera_efficientnet_b0.pth
 
 *.onnx
 *.engine

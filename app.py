@@ -2208,11 +2208,28 @@ elif selected_page == "Batch Analysis":
                 for record in pending_records
                 if record.get("modality") not in {SONAR, UNDERWATER_CAMERA}
             ]
-            for record in pending_records:
-                if record.get("classification_error"):
+            classification_failures = [
+                record
+                for record in pending_records
+                if record.get("classification_error")
+            ]
+            if classification_failures:
+                if not MODALITY_CLASSIFIER_CHECKPOINT_PATH.is_file():
                     st.warning(
-                        f"Could not classify {record['filename']}: "
-                        f"{record['classification_error']}. Choose its modality manually."
+                        "Automatic modality prediction is unavailable because "
+                        "`models/modality_classifier.pth` is missing from this deployment. "
+                        "Add the checkpoint and redeploy; until then, choose each image's "
+                        "modality manually.",
+                        title="Modality classifier checkpoint missing",
+                    )
+                else:
+                    first_failure = classification_failures[0]
+                    st.warning(
+                        f"Automatic modality prediction failed for "
+                        f"{len(classification_failures)} image(s). Example: "
+                        f"{first_failure['filename']}: "
+                        f"{first_failure['classification_error']}. Choose modality manually.",
+                        title="Modality prediction needs review",
                     )
 
             invalid_selection_records = []
